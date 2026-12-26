@@ -72,3 +72,52 @@
 
 /* hero: stat cards and floating badges removed; keep only the scroll cue */
 .hero__stats { display: flex; justify-content: flex-end; padding-top: 28px; }
+
+/* =========================================================
+   Hero v3: identity + specialization + stack + photo
+   ========================================================= */
+.hero { padding: 108px 0 20px; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero__text { min-width: 0; }
+.hero__pills { margin-bottom: 18px; }
+.pill--gh { display: inline-flex; align-items: center; gap: 8px; color: #e6e3f5; transition: border-color 0.3s, color 0.3s; }
+.pill--gh svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.pill--gh:hover { border-color: var(--violet); color: #fff; }
+.pill--gh b { color: var(--green); font-weight: 600; }
+.hero__title { font-size: clamp(2.8rem, 6.6vw, 5.6rem); }
+.hero__tagline { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.25; letter-spacing: -0.02em; margin-top: 14px; }
+.hero__ident { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; font-size: 1rem; color: var(--muted); }
+.hero__ident b { color: var(--text); font-weight: 700; }
+.hero__ident i { font-style: normal; color: var(--line-2); }
+.hero__lead { max-width: 620px; margin-top: 14px; font-size: 1.05rem; line-height: 1.65; color: var(--muted); }
+.hero__stack { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero__stack li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; color: #e6e3f5; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-2); transition: transform 0.3s var(--ease), border-color 0.3s; }
+.hero__stack li:hover { transform: translateY(-2px); border-color: var(--violet); }
+.hero__stack img, .hero__stack svg { width: 18px; height: 18px; }
+.hero__stack svg { color: var(--pink); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero__cta a { pointer-events: auto; }
+.hero__icon { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.hero__icon svg { width: 20px; height: 20px; fill: currentColor; }
+.hero__icon:hover { background: #fff; color: #0d1117; border-color: #fff; }
+.hero__icon--li:hover { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.hero__open { margin-top: 18px; font-size: 0.78rem; color: var(--dim); }
+.hero__open span { color: var(--pink); text-transform: uppercase; letter-spacing: 0.14em; margin-right: 10px; }
+
+.hero__portrait { position: relative; justify-self: center; width: min(100%, 380px); }
+.hero__frame { position: relative; aspect-ratio: 4 / 4.7; border-radius: 32px; padding: 3px; background: conic-gradient(from var(--ang, 0deg), var(--violet), var(--pink), var(--orange), var(--cyan), var(--violet)); animation: spinBorder 9s linear infinite; box-shadow: 0 40px 90px -30px rgba(167, 139, 250, 0.55); }
+.hero__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 29px; display: block; }
+.hero__badge { position: absolute; left: -22px; bottom: 26px; display: grid; padding: 10px 16px; border-radius: 16px; background: rgba(15, 13, 36, 0.88); backdrop-filter: blur(10px); border: 1px solid var(--line-2); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
+.hero__badge b { font-family: var(--f-display); font-size: 0.98rem; }
+.hero__badge span { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__portrait { order: -1; width: 190px; justify-self: start; }
+  .hero__badge { display: none; }
+  .hero__frame { border-radius: 26px; } .hero__frame img { border-radius: 23px; }
+}
+@media (max-width: 560px) {
+  .hero__portrait { width: 150px; }
+  .hero__stack li { font-size: 0.8rem; }
+}

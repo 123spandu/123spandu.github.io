@@ -95,7 +95,6 @@
 
   /* ---------- Hero intro ---------- */
   function startHero(delay = 0) {
-    startScramble();
     if (!hasGSAP || reduceMotion) { heroCounters(); return; }
     const tl = gsap.timeline({ delay });
     tl.from(".hero__title .char", { yPercent: 110, rotate: 6, duration: 1.1, ease: "expo.out", stagger: 0.045 })
@@ -114,44 +113,29 @@
     });
   }
 
-  /* ---------- Role scramble ---------- */
-  function startScramble() {
-    const el = $("#scramble");
-    const roles = ["Software Engineer", "Master's Student (MCA)", "Full Stack AI Developer", "Backend Engineer", "AI Engineer", "Cloud Software Engineer", "Data Platform Engineer"];
-    const glyphs = "!<>-_\\/[]{}—=+*^?#01";
-    let i = 0;
-    const scrambleTo = (text) => new Promise((resolve) => {
-      const from = el.textContent;
-      const len = Math.max(from.length, text.length);
-      const queue = Array.from({ length: len }, (_, k) => ({
-        from: from[k] || "", to: text[k] || "",
-        start: Math.floor(Math.random() * 18), end: Math.floor(Math.random() * 18) + 18, ch: "",
-      }));
-      let frame = 0;
-      const update = () => {
-        let out = "", done = 0;
-        queue.forEach((q) => {
-          if (frame >= q.end) { done++; out += q.to; }
-          else if (frame >= q.start) {
-            if (!q.ch || Math.random() < 0.3) q.ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-            out += `<span style="color:var(--violet)">${q.ch}</span>`;
-          } else out += q.from;
-        });
-        el.innerHTML = out;
-        if (done === queue.length) resolve();
-        else { frame++; requestAnimationFrame(update); }
-      };
-      update();
-    });
-    if (reduceMotion) return;
-    const loop = async () => {
-      await new Promise((r) => setTimeout(r, 2400));
-      i = (i + 1) % roles.length;
-      await scrambleTo(roles[i]);
-      loop();
+  /* ---------- Live GitHub activity (public API, no auth) ---------- */
+  (async () => {
+    const txt = $("#ghActivityText");
+    if (!txt) return;
+    const ago = (d) => {
+      const s = (Date.now() - new Date(d)) / 1000;
+      if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;
+      if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+      if (s < 86400 * 30) return `${Math.round(s / 86400)}d ago`;
+      return new Date(d).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
     };
-    loop();
-  }
+    try {
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 6000);
+      const res = await fetch("https://api.github.com/users/123spandu/events/public?per_page=20", { signal: ctrl.signal, headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) throw new Error(res.status);
+      const ev = (await res.json()).find((e) => ["PushEvent", "CreateEvent", "PullRequestEvent"].includes(e.type));
+      if (!ev) return;
+      const repo = ev.repo.name.split("/")[1];
+      txt.innerHTML = `Last push <b>${ago(ev.created_at)}</b> · ${repo.length > 22 ? repo.slice(0, 21) + "…" : repo}`;
+      $("#ghActivity").href = `https://github.com/${ev.repo.name}`;
+    } catch { /* keep the plain "GitHub activity" link */ }
+  })();
 
   /* ---------- Local time (Bengaluru) ---------- */
   const timeEl = $("#localTime");
@@ -350,6 +334,16 @@
       k.addEventListener("click", () => { locked = locked === k.dataset.cat ? null : k.dataset.cat; light(locked); });
     });
   }
+  // skills: filter by proficiency level
+  const stkGrid = $("#stkGrid");
+  if (stkGrid) {
+    $$(".stk__lv").forEach((b) => b.addEventListener("click", () => {
+      const lv = b.dataset.lv;
+      $$(".stk__lv").forEach((x) => x.classList.toggle("is-on", x === b));
+      stkGrid.classList.toggle("is-filter", lv !== "all");
+      $$("li[data-lv]", stkGrid).forEach((li) => li.classList.toggle("is-hit", li.dataset.lv === lv));
+    }));
+  }
   // professional skills: hover / tap a pill to see its evidence
   const softPills = $$(".soft2__pill");
   softPills.forEach((pill) => {
@@ -488,7 +482,12 @@
     sl: { name: "Simplilearn SkillUp", short: "Simplilearn", mono: "SL", c: "var(--yellow)" },
     inf: { name: "Infosys Springboard", short: "Infosys", mono: "IN", c: "var(--orange)" },
   };
-  const CRED_CATS = [["all", "All"], ["cloud", "Cloud & AI"], ["data", "Data"], ["eng", "Programming & Engineering"]];
+  // grouped by credential type (not topic); most relevant first inside each type
+  const CRED_CATS = [["all", "All"], ["skill", "Skill certifications"], ["vendor", "Vendor certificates"], ["course", "Course completions"], ["platform", "Platform achievements"]];
+  const KIND_SHORT = { skill: "Skill cert", vendor: "Vendor", course: "Course", platform: "Platform" };
+  const KIND_LABEL = { skill: "Skill certification", vendor: "Vendor certificate", course: "Course completion", platform: "Platform achievement" };
+  const CRED_ORDER = ["sql-hackerrank", "ml-ms", "python-cisco", "da-cisco", "aws-udemy", "dl-infosys", "react-infosys", "js-infosys", "java-infosys", "agile-infosys", "scrum-infosys", "infosec-infosys", "bigdata-sl", "hadoop-sl", "ds-hp", "azure-mlsa", "copilot-mlsa"];
+  const CRED_KIND = { "sql-hackerrank": "skill", "ml-ms": "vendor", "python-cisco": "vendor", "da-cisco": "vendor", "azure-mlsa": "platform", "copilot-mlsa": "platform" };
   const CREDS = [
     { id: "python-cisco", logo: "python-original.svg", short: "Python Essentials 1", cat: "eng", is: "cisco", title: "Python Essentials 1", date: "Mar 2024",
       points: ["Design, debug and refactor Python 3 programs", "Think algorithmically to break down problems", "Use the standard library, functions and exceptions well"] },
@@ -598,6 +597,8 @@
   }
   $$("[data-certs]").forEach((b) => b.addEventListener("click", () => openCerts(b.dataset.certs)));
 
+  CREDS.forEach((c) => { c.cat = CRED_KIND[c.id] || "course"; });
+  CREDS.sort((a, b) => CRED_ORDER.indexOf(a.id) - CRED_ORDER.indexOf(b.id));
   /* ---------- Credential vault: UI ---------- */
   (() => {
     const list = $("#credList"), view = $("#credView");
@@ -609,7 +610,7 @@
       const is = ISSUERS[cr.is];
       return `<button class="vtile" data-i="${i}" data-cat="${cr.cat}" style="--c:${is.c}" data-cursor="${cr.noDoc ? "" : "View"}">
         <span class="vtile__logo"><img src="assets/icons/${cr.logo}" alt="" loading="lazy" /></span>
-        <span class="vtile__txt"><strong>${cr.short || cr.title}</strong><em>${is.short} · ${cr.date}</em></span>
+        <span class="vtile__txt"><strong>${cr.short || cr.title}</strong><em>${KIND_SHORT[cr.cat]} · ${is.short} · ${cr.date}</em></span>
         <span class="vtile__arrow" aria-hidden="true">→</span><span class="vtile__num">${pad(i + 1)}</span></button>`;
     }).join("");
     const tiles = $$(".vtile", list);
@@ -625,7 +626,7 @@
       view.style.setProperty("--c", is.c);
       $("#credCount").textContent = `${pad(i + 1)} / ${pad(CREDS.length)}`;
       $("#credIssuer").textContent = is.name;
-      $("#credDate").textContent = cr.date;
+      $("#credDate").textContent = `${KIND_LABEL[cr.cat]} · ${cr.date}`;
       $("#credTitle").textContent = cr.title;
       $("#credPoints").innerHTML = cr.points.map((p) => `<li>${p}</li>`).join("");
       const verify = $("#credVerify");
@@ -965,7 +966,7 @@
     const ANSWERS = {
       about: {
         q: 'Tell me about yourself.',
-        a: `<p>I'm Spandana, a software engineer from Bengaluru who loves building products end to end. I'm pursuing my <b>MCA at RV College of Engineering</b> and working as a <b>Full Stack AI Engineer Intern at Eli Lilly</b>, where I build tools that help enterprise data teams work faster on AWS.</p><p>Before this I finished my BCA with a <b>9.18 CGPA</b>, published <b>three research papers</b>, and placed in the <b>top 2% of 150 teams</b> at a hackathon. What drives me is simple: I want the things I build to save people real time.</p>`,
+        a: `<p>I'm Spandana, a software engineer from Bengaluru who loves building products end to end. I'm pursuing my <b>MCA at RV College of Engineering</b> and working as a <b>Full Stack Engineer Intern at Eli Lilly</b>, where I build tools that help enterprise data teams work faster on AWS.</p><p>Before this I finished my BCA with a <b>9.18 CGPA</b>, published <b>three research papers</b>, and placed in the <b>top 2% of 150 teams</b> at a hackathon. What drives me is simple: I want the things I build to save people real time.</p>`,
       },
       strengths: {
         q: 'What are your strengths?',

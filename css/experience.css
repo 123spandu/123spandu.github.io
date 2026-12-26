@@ -220,3 +220,82 @@
 @media (max-width: 760px) {
   .xp-brief__row { grid-template-columns: 1fr; gap: 8px; padding: 14px 18px; }
 }
+
+/* =========================================================
+   Experience v2: case study (header, A architecture, B metrics, C challenge)
+   ========================================================= */
+.xcase { position: relative; border-radius: 26px; padding: clamp(20px, 3vw, 32px); background: linear-gradient(160deg, rgba(214, 34, 49, 0.10), rgba(139, 92, 246, 0.06) 45%, rgba(255, 255, 255, 0.02)); border: 1px solid var(--line-2); overflow: hidden; }
+.xcase::after { content: ""; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(214, 34, 49, 0.22), transparent 70%); pointer-events: none; }
+.xcase__head { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.xcase__head .xp-co__logo { height: 96px; padding: 14px 18px; }
+.xcase__co { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #fca5a5; }
+.xcase__id h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 6px 0 8px; letter-spacing: -0.02em; }
+.xcase__id h3 span { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; color: #a5f3fc; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35); letter-spacing: 0; }
+.xcase__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.82rem; color: var(--muted); }
+.xcase__live { display: inline-flex; align-items: center; gap: 6px; color: #bbf7d0; }
+.xcase__body { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: clamp(20px, 3vw, 36px); padding-top: 22px; }
+.xcase__k { font-size: 0.78rem; color: var(--dim); margin-bottom: 12px; }
+.xcase__list { list-style: none; display: grid; gap: 12px; counter-reset: xl; }
+.xcase__list li { position: relative; padding-left: 34px; color: var(--muted); line-height: 1.6; font-size: 0.97rem; counter-increment: xl; }
+.xcase__list li::before { content: counter(xl, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--pink); }
+.xcase__list b { color: var(--text); font-weight: 600; }
+.xcase__tech ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.xcase__tech li { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); transition: border-color 0.3s, transform 0.3s var(--ease); }
+.xcase__tech li:hover { border-color: var(--violet); transform: translateY(-2px); }
+.xcase__tech img { width: 20px; height: 20px; object-fit: contain; }
+
+.xarch, .xmet, .xchal { margin-top: 22px; padding: clamp(18px, 2.6vw, 28px); border-radius: 24px; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line); }
+.xblock__head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.xblock__head h3 { font-size: 1.15rem; }
+.xblock__head em { font-style: normal; font-size: 0.72rem; color: var(--dim); margin-left: auto; }
+.xblock__tag { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: #0f0d24; background: linear-gradient(135deg, var(--violet), var(--pink)); }
+
+.xarch__flow { list-style: none; position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.xarch__flow::before { content: ""; position: absolute; left: 4%; right: 4%; top: 52px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 8px, transparent 8px 16px); background-size: 32px 2px; animation: xflow 1.2s linear infinite; }
+@keyframes xflow { to { background-position: 32px 0; } }
+.xarch__flow li { position: relative; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 12px 8px 16px; border-radius: 18px; transition: background 0.3s, transform 0.35s var(--ease); }
+.xarch__flow li:hover { background: color-mix(in srgb, var(--c) 9%, transparent); transform: translateY(-4px); }
+.xarch__n { font-size: 0.68rem; color: var(--c); }
+.xarch__ic { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.4rem; background: #120f2c; border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent); box-shadow: 0 0 26px -8px var(--c); }
+.xarch__ic img { width: 28px; height: 28px; }
+.xarch__ic--txt { font-size: 1rem; font-weight: 700; color: var(--c); }
+.xarch__flow b { font-size: 0.88rem; line-height: 1.25; margin-top: 4px; }
+.xarch__flow small { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+.xarch__ai { margin-top: 14px; text-align: center; font-size: 0.78rem; color: var(--muted); }
+.xarch__ai span { color: #5eead4; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.35); margin-right: 6px; }
+
+.xmet__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.xmet__grid > div { position: relative; padding: 18px 18px 16px; border-radius: 18px; background: color-mix(in srgb, var(--c) 6%, rgba(255, 255, 255, 0.02)); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); overflow: hidden; }
+.xmet__grid > div::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.xmet__grid strong { display: block; font-family: var(--f-display); font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 800; color: var(--c); letter-spacing: -0.03em; line-height: 1.05; }
+.xmet__grid b { display: block; margin-top: 4px; font-size: 0.95rem; }
+.xmet__grid p { margin-top: 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+.xchal__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; position: relative; }
+.xchal__grid > div { position: relative; padding: 4px 26px 4px 22px; border-left: 2px solid var(--c); }
+.xchal__grid > div + div { margin-left: 20px; }
+.xchal__grid > div:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; translate: 0 -50%; color: var(--dim); font-size: 1.1rem; }
+.xchal__grid p { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--c); margin-bottom: 8px; }
+.xchal__grid span { font-size: 0.98rem; line-height: 1.55; color: #e6e3f5; }
+.xconf { margin-top: 18px; font-size: 0.76rem; color: var(--dim); text-align: center; }
+
+@media (max-width: 1100px) {
+  .xarch__flow { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 18px; }
+  .xarch__flow::before { display: none; }
+  .xmet__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .xcase__head, .xcase__body { grid-template-columns: 1fr; }
+  .xcase__head .xp-co__logo { width: 150px; height: 80px; }
+  .xchal__grid { grid-template-columns: 1fr; gap: 16px; }
+  .xchal__grid > div + div { margin-left: 0; }
+  .xchal__grid > div::after { display: none; }
+}
+@media (max-width: 560px) {
+  .xarch__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xmet__grid { grid-template-columns: 1fr 1fr; }
+  .xcase__tech ul { grid-template-columns: 1fr 1fr; }
+}
+
+/* dark-blue Neo4j logo needs a light chip on the dark theme */
+.xarch__ic img[src*="neo4j"], .xcase__tech img[src*="neo4j"] { background: #fff; border-radius: 6px; padding: 2px; }
