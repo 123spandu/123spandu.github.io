@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spandana N — Software Engineer & Full-Stack AI Engineer</title>
+  <meta name="description" content="Spandana N — Software Engineer and Full-Stack AI Engineer building enterprise data platforms, multi-agent GenAI apps and scalable full-stack systems." />
+  <meta property="og:title" content="Spandana N — Software Engineer & Full-Stack AI Engineer" />
+  <meta property="og:description" content="Full-stack engineering, GenAI and enterprise cloud data platforms." />
+  <meta name="theme-color" content="#07070b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2307070b'/><text x='50%' y='58%' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%239d8bff'>SN</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/why.css" />
+  <link rel="stylesheet" href="css/certs.css" />
+  <link rel="stylesheet" href="css/world.css" />
+  <link rel="stylesheet" href="css/research.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__label mono">loading portfolio</span>
+      <span class="loader__count" id="loaderCount">0</span>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+    </div>
+  </div>
+
+  <div class="world" id="world" aria-hidden="true">
+    <div class="world__aurora"><i></i><i></i><i></i></div>
+    <div class="world__grid"></div>
+    <div class="world__spot"></div>
+    <div class="world__nodes" id="worldNodes"></div>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-cursor="Top">
+      <span class="nav__mark"><img src="assets/avatar.jpg" alt="Spandana N" width="36" height="36" /></span>
+      <span class="nav__name">Spandana N</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn btn--small magnetic" data-certs="resume" data-cursor="View">Résumé <span aria-hidden="true">↗</span></button>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero__content container">
+        <div class="hero__pills" data-hero>
+          <span class="pill pill--green"><span class="pulse-dot"></span> Open to work</span>
+          <span class="pill"><span>💼 Full Stack AI Engineer Intern @ <strong>Eli Lilly and Company</strong></span></span>
+          <span class="pill pill--hide-sm"><span>📍 Bengaluru · <strong id="localTime">--:--</strong></span></span>
+        </div>
+        <h1 class="hero__title" aria-label="Spandana N">
+          <span class="hero__line"><span class="split-chars" data-hero-title>Spandana</span></span>
+          <span class="hero__line hero__line--outline"><span class="split-chars" data-hero-title>N.</span></span>
+        </h1>
+        <p class="hero__role" data-hero>
+          <span class="hero__role-label">I'm a</span> <span class="hero__role-box"><span id="scramble">Software Engineer</span><span class="caret">_</span></span>
+        </p>
+        <p class="hero__lead" data-hero>
+          I'm a full-stack engineer at <em>Eli Lilly</em>, working on data platforms that run across
+          <em>18,000+ AWS workloads</em>. I also love building AI apps that people can actually use.
+        </p>
+        <div class="hero__roles" data-hero aria-label="Roles I'm open to">
+          <span class="hero__roles-label mono">open to</span>
+          <span>Software Engineer</span><span>Full Stack AI Developer</span><span>Backend Engineer</span>
+          <span>AI Engineer</span><span>Cloud Software Engineer</span><span>Data Platform Engineer</span>
+        </div>
+        <div class="hero__cta" data-hero>
+          <a href="#projects" class="btn btn--primary magnetic" data-cursor="Explore"><span>See my work →</span></a>
+          <button class="btn btn--ghost magnetic" data-certs="resume" data-cursor="View"><span>📄 View résumé</span></button>
+          <a href="#contact" class="hero__link" data-cursor="Say hi">Let's talk ↗</a>
+        </div>
+      </div>
+
+      <div class="hero__stats container" data-hero>
+        <a href="#about" class="hero__scroll-cue" aria-label="Scroll to explore"><span class="mouse"><i></i></span><span class="mono">scroll to explore</span></a>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="logoMarquee"></div>
+    </div>
+
+
+    <!-- ============ ABOUT / BENTO ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>01</span> About</div>
+        <h2 class="section__title split-words">Engineer by craft, <span class="grad">builder by heart.</span></h2>
+
+        <div class="me">
+          <aside class="me__side" data-reveal>
+            <div class="photo tilt-soft">
+              <img src="assets/photo.jpg" alt="Portrait of Spandana N" loading="eager" />
+              <span class="photo__badge photo__badge--top"><span class="pulse-dot"></span> Open to work</span>
+              <div class="photo__caption">
+                <strong>Spandana N</strong>
+                <span>Full Stack AI Engineer</span>
+                <span class="photo__meta">Bengaluru · Eli Lilly · RVCE</span>
+              </div>
+            </div>
+            <div class="me__now">
+              <p class="mono">Right now</p>
+              <ul>
+                <li><span style="--c:var(--pink)"></span>Building <b>enterprise data tools</b> on AWS</li>
+                <li><span style="--c:var(--violet)"></span>Studying <b>MCA</b> at RV College of Engineering</li>
+                <li><span style="--c:var(--cyan)"></span>Exploring <b>agentic AI</b> on real data</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="chat" data-reveal>
+            <div class="chat__head">
+              <img src="assets/avatar.jpg" alt="" />
+              <div><b>A quick interview with Spandana</b><small class="mono"><span class="pulse-dot"></span> pick a question below</small></div>
+            </div>
+            <div class="chat__body" id="chatBody" data-lenis-prevent aria-live="polite"></div>
+            <div class="chat__qs" id="chatQs" role="group" aria-label="Questions">
+              <button data-q="about">About you</button>
+              <button data-q="strengths">Strengths</button>
+              <button data-q="weakness">Weakness</button>
+              <button data-q="hire">Why hire you</button>
+              <button data-q="challenge">A challenge</button>
+              <button data-q="conflict">Disagreements</button>
+              <button data-q="pressure">Deadlines</button>
+              <button data-q="future">In 5 years</button>
+              <button data-q="tech">What excites you</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION / ROADMAP ============ -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>02</span> Education</div>
+        <h2 class="section__title split-words">The road so far, <span class="grad">year by year.</span></h2>
+
+        <div class="roadmap" id="roadmap">
+          <svg class="road" id="roadSvg" aria-hidden="true">
+            <defs>
+              <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#facc15"/><stop offset="30%" stop-color="#fb923c"/>
+                <stop offset="60%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <path class="road__base" /><path class="road__lane" /><path class="road__progress" />
+          </svg>
+          <div class="traveler" id="traveler" aria-hidden="true"><span>🎓</span></div>
+
+          <!-- 2020 : SSLC -->
+          <div class="stop stop--left" style="--c:var(--yellow)" data-stop>
+            <div class="stop__year"><span>2020</span><small>Class 10</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/stjoseph.png" alt="St Joseph English High School" loading="lazy" /></div>
+                <span class="chip">SSLC · Class 10</span>
+              </div>
+              <h3>Secondary School Leaving Certificate</h3>
+              <p class="edu__school">St Joseph English High School</p>
+              <p class="stop__place">📍 T B Dam, Hosapete · Karnataka Secondary Education Examination Board</p>
+              <div class="stop__foot">
+                <div class="ring ring--yellow" data-ring="89.76" data-max="100">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>89.76%</strong><span>561/625</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>Grade A</b> overall</li>
+                  <li><b>A+</b> in English, Kannada &amp; Hindi</li>
+                  <li>English medium · June/July 2020</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>1 yr</strong><span>Class Monitor</span></div><div><strong>#1</strong><span>Best Throwball Player</span></div><div><strong>Lead</strong><span>Event Organiser</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">👑</span><p><b>Class Monitor for the full academic year</b>. Trusted by teachers and classmates to lead and represent the class.</p></li><li><span class="wins__ic">🏐</span><p>Recognised as the <b>best player in throwball</b> and an active participant across school sports.</p></li><li><span class="wins__ic">🎪</span><p><b>Took the initiative to organise school events</b>, coordinating classmates from planning to execution.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="sslc" data-cursor="View"><span>View marks card</span><i>1</i></button>
+            </article>
+          </div>
+
+          <!-- 2022 : PUC -->
+          <div class="stop stop--right" style="--c:var(--orange)" data-stop>
+            <div class="stop__year"><span>2022</span><small>Class 12</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/vignan.png" alt="Vignan Independent PU College" loading="lazy" /></div>
+                <span class="chip">II PUC · Science (PCMB)</span>
+              </div>
+              <h3>Pre-University Course: Science</h3>
+              <p class="edu__school">Vignan Independent PU College</p>
+              <p class="stop__place">📍 Hosapete · Department of Pre-University Education, Karnataka</p>
+              <div class="stop__foot">
+                <div class="ring ring--orange" data-ring="78" data-max="100">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>78%</strong><span>468/600</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>First Class</b></li>
+                  <li>Physics, Chemistry, Mathematics, Biology</li>
+                  <li><b>90</b> in Kannada · <b>89</b> in Biology</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>Miss Vignan</strong><span>College award</span></div><div><strong>All-Rounder</strong><span>Academics, sports &amp; activities</span></div><div><strong>First Class</strong><span>II PUC Science</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">🏅</span><p>Honoured with the <b>“Miss Vignan” award</b> as the <b>best all-rounder of the college</b>, recognising academics, extracurriculars and leadership together.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="puc" data-cursor="View"><span>View certificate</span><i>1</i></button>
+            </article>
+          </div>
+
+          <!-- 2022-2025 : BCA -->
+          <div class="stop stop--left" style="--c:var(--cyan)" data-stop>
+            <div class="stop__year"><span>2022</span><small>to 2025</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--wide"><img src="assets/logos/kle.png" alt="KLE Technological University logo" loading="lazy" /></div>
+                <span class="chip">BCA · 2022 — 2025</span>
+              </div>
+              <h3>Bachelor of Computer Applications</h3>
+              <p class="edu__school">KLE Technological University</p>
+              <p class="stop__place">📍 Hubballi</p>
+              <p class="stop__desc"><strong>Foundation of computer science.</strong> Programming, systems, data and software engineering, built up over six semesters and an industry project.</p>
+              <div class="stop__tech"><span>C</span><span>C++</span><span>Java</span><span>Python</span><span>C# / .NET</span><span>Data Structures</span><span>Algorithms</span><span>OOP</span><span>Operating Systems</span><span>DBMS</span><span>Computer Networks</span><span>Software Engineering</span><span>Web Technology</span><span>Full-Stack Web Dev</span><span>Machine Learning</span><span>Big Data Analytics</span><span>Cloud Computing</span><span>DevOps</span><span>Software Testing</span><span>Cyber Security</span><span>Mobile App Dev</span></div>
+              <div class="stop__foot">
+                <div class="ring ring--cyan" data-ring="9.18" data-max="10">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>9.18</strong><span>CGPA</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>10.00</b> SGPA in final semester</li>
+                  <li>Industry Training &amp; Industry Project: <b>S grade</b></li>
+                  <li>132 credits · degree awarded June 2025</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>5</strong><span>Paper presentation contests</span></div><div><strong>2</strong><span>Research papers · IEEE & Springer</span></div><div><strong>Best</strong><span>Major Project award</span></div><div><strong>2nd</strong><span>Place in college sports</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">📑</span><p><b>Competed in 5 paper presentation competitions</b> and won multiple awards, including <b>1st and 2nd places</b>.</p></li><li><span class="wins__ic">🎓</span><p><b>Published research in machine learning and cybersecurity</b> with <b>IEEE</b> (ICEI 2024) and <b>Springer</b> (Lecture Notes in Networks and Systems, CIS 2024).</p></li><li><span class="wins__ic">🏆</span><p>Received the <b>Best Major Project</b> appreciation in the final semester of the degree.</p></li><li><span class="wins__ic">🥈</span><p><b>Secured 2nd place</b> in team sports, competing in tug of war, dodgeball and badminton.</p></li><li><span class="wins__ic">💃</span><p>Active in dance and <b>organising college events</b>, balancing a 9.18 CGPA with campus life.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="bca" data-cursor="View"><span>View degree &amp; grade cards</span><i>7</i></button>
+            </article>
+          </div>
+
+          <!-- 2025-2027 : MCA -->
+          <div class="stop stop--right" style="--c:var(--violet)" data-stop>
+            <div class="stop__year"><span>2025</span><small>to 2027</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/rvce.png" alt="RV College of Engineering logo" loading="lazy" /></div>
+                <span class="chip">MCA · 2025 — 2027 · Pursuing</span>
+              </div>
+              <h3>Master of Computer Applications</h3>
+              <p class="edu__school">RV College of Engineering</p>
+              <p class="stop__place">📍 Bengaluru</p>
+              <p class="stop__desc"><strong>Specialisation in Full Stack, AI &amp; Cloud.</strong> Building production-grade web and mobile apps, designing algorithms, and deploying intelligent systems on the cloud.</p>
+              <div class="stop__tech"><span>Web Application Dev</span><span>Java OOP</span><span>Mobile App Dev</span><span>Generative AI</span><span>Cloud Computing</span><span>Analysis & Design of Algorithms</span><span>Agile Development</span><span>Design Thinking</span><span>Discrete Maths & Probability</span><span>Research Methodology</span></div>
+              <div class="stop__foot">
+                <div class="ring " data-ring="8.88" data-max="10">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>8.88</strong><span>CGPA</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>O grade</b> in Object-Oriented Programming (Java)</li>
+                  <li><b>A+</b> in Gen-AI, Cloud, Mobile, Algorithms &amp; Agile</li>
+                  <li>42 credits so far · alongside internship at Eli Lilly</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>Top 2%</strong><span>2nd Runner-Up · 150 teams</span></div><div><strong>Top 5%</strong><span>Top 10 · 190 teams</span></div><div><strong>Eli Lilly</strong><span>Engineering internship</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">🥉</span><p><b>2nd Runner-Up at the RVITM Hackathon</b>, placing <b>3rd out of 150 teams</b>.</p></li><li><span class="wins__ic">🧬</span><p>Selected in the <b>Top 10 out of 190 teams</b> at the <b>SOC Gene Industry Hackathon</b>.</p></li><li><span class="wins__ic">💼</span><p>Earned a <b>Full Stack Engineer internship at Eli Lilly and Company</b>, a global product-based company, while pursuing the MCA.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="mca" data-cursor="View"><span>View semester results</span><i>2</i></button>
+            </article>
+          </div>
+
+          <div class="road-end" data-stop>
+            <div class="road-end__pin">🚩</div>
+            <p><span class="mono">2027 →</span> Next stop: building intelligent systems, full time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--exp" id="experience">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>03</span> Experience</div>
+        <h2 class="section__title split-words">Building lineage at <span class="grad">enterprise scale.</span></h2>
+
+        <!-- company + role -->
+        <div class="xp-co" data-reveal>
+          <div class="xp-co__logo"><img src="assets/icons/eli-lilly.svg" alt="Eli Lilly and Company logo" /></div>
+          <div class="xp-co__main">
+            <div class="xp-co__tags">
+              <span style="--c:var(--pink)">🏢 Product-based company</span>
+              <span style="--c:var(--green)">💊 Pharmaceutical</span>
+              <span style="--c:var(--cyan)">🗄️ Enterprise Data Operations</span>
+            </div>
+            <h3>Full Stack AI Engineer <small>Internship</small></h3>
+            <p class="xp-co__meta mono">Eli Lilly and Company · Aug 2026 – Present · Bengaluru, India</p>
+            <p class="xp-co__lead">Built <b>Lineage</b> for Lilly's <b>DPO platform</b>: repo-, job- and column-level data lineage with root-cause and impact analysis, owned end to end from static analysis to Kubernetes.</p>
+          </div>
+        </div>
+
+        <!-- 5-point brief -->
+        <div class="xp-brief" data-reveal>
+          <div class="xp-brief__row" style="--c:#f87171"><span class="xp-brief__k mono">01 · Problem</span><p>No end-to-end lineage across <b>10,000+ Glue jobs</b>, <b>8,000+ Lambdas</b> and <b>50+ AWS services</b>. RCA and change-impact checks were manual, repo by repo, and teams had to hand-instrument every job with the lineage SDK.</p></div>
+          <div class="xp-brief__row" style="--c:var(--violet)"><span class="xp-brief__k mono">02 · Built</span><p><b>Lineage</b> on the DPO platform: <b>repo / job / column-level</b> lineage via <b>AST-based static analysis</b>, upstream/downstream metadata, <b>root-cause</b> and <b>impact analysis</b>, plus <b>zero-touch SDK onboarding</b> (repo scan → SDK injection → safety checks → PR → merge → deploy → live).</p></div>
+          <div class="xp-brief__row" style="--c:var(--cyan)"><span class="xp-brief__k mono">03 · Stack</span><div class="xp-brief__chips mono"><span>Python</span><span>AST static analysis</span><span>AWS Glue</span><span>Lambda</span><span>Step Functions</span><span>AppFlow</span><span>API Gateway</span><span>DynamoDB</span><span>S3</span><span>Neo4j</span><span>Amazon Bedrock</span><span>REST APIs</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div></div>
+          <div class="xp-brief__row" style="--c:var(--green)"><span class="xp-brief__k mono">04 · Impact</span><div class="xp-brief__pct">
+            <div><strong>100%</strong><span>SDK onboarding automated (9 / 9 steps)</span></div>
+            <div><strong>0%</strong><span>business logic touched per onboarding</span></div>
+            <div><strong>100%</strong><span>of 5 production pilot pipelines validated</span></div>
+            <div><strong>50+</strong><span>AWS services covered by lineage</span></div>
+          </div></div>
+          <div class="xp-brief__row" style="--c:var(--orange)"><span class="xp-brief__k mono">05 · Users</span><p><b>Enterprise Data Operations</b> (incident RCA), <b>data engineers &amp; pipeline owners</b> (pre-change impact analysis), <b>platform / SRE teams</b> and <b>data governance</b>.</p></div>
+        </div>
+
+        <!-- impact numbers -->
+        <div class="xp-impact" data-reveal>
+          <div style="--c:var(--orange)"><strong><span data-count="10000">0</span>+</strong><span>AWS Glue jobs in scope</span></div>
+          <div style="--c:var(--yellow)"><strong><span data-count="8000">0</span>+</strong><span>Lambda functions in scope</span></div>
+          <div style="--c:var(--violet)"><strong>3</strong><span>Lineage levels: repo, job, column</span></div>
+          <div style="--c:var(--orange)"><strong><span data-count="500">0</span>+</strong><span>Pull requests reviewed</span></div>
+        </div>
+
+        <!-- interactive lineage explorer -->
+        <div class="lx" data-reveal>
+          <div class="lx__bar">
+            <div class="lx__title"><span class="lx__live"></span><b>Lineage</b><span class="muted">· DPO platform</span><em class="mono">illustrative pipeline</em></div>
+            <div class="lx__ctrls">
+              <div class="lx__seg" id="lxLevels" role="tablist" aria-label="Lineage level">
+                <button data-level="repo">Repository</button><button data-level="job" class="is-on">Job</button><button data-level="column">Column</button>
+              </div>
+              <div class="lx__seg lx__seg--mode" id="lxModes" aria-label="Analysis mode">
+                <button data-mode="root" style="--m:var(--orange)">↑ Root cause</button><button data-mode="impact" class="is-on" style="--m:var(--cyan)">↓ Impact analysis</button>
+              </div>
+            </div>
+          </div>
+          <div class="lx__body">
+            <div class="lx__graph" id="lxGraph"><div class="lx__canvas" id="lxCanvas"><svg class="lx__edges" id="lxEdges" aria-hidden="true"></svg></div></div>
+            <aside class="lx__meta" id="lxMeta" aria-live="polite"></aside>
+          </div>
+          <p class="lx__hint mono">Click any node. <b class="up">Upstream</b> traces the root cause, <b class="down">downstream</b> shows the impact of a change.</p>
+        </div>
+
+        <!-- built end to end -->
+        <div class="xp-build" data-reveal>
+          <div class="xp-build__head"><h3>Built end to end, by me</h3></div>
+          <ol class="xp-life">
+            <li><span class="xp-life__ic">📐</span><b>Architecture</b><small>System &amp; data model design</small></li>
+            <li><span class="xp-life__ic"><img src="assets/icons/python-original.svg" alt="" /></span><b>Backend</b><small>Static analysis &amp; SDK engine</small></li>
+            <li><span class="xp-life__ic xp-life__ic--txt">{ }</span><b>REST APIs</b><small>Lineage &amp; metadata services</small></li>
+            <li><span class="xp-life__ic">🖥️</span><b>Frontend</b><small>Interactive lineage views</small></li>
+            <li><span class="xp-life__ic"><img src="assets/icons/docker-original.svg" alt="" /></span><b>Docker</b><small>Containerised services</small></li>
+            <li><span class="xp-life__ic"><img src="assets/icons/githubactions-original.svg" alt="" /></span><b>GitHub Actions</b><small>CI/CD pipelines</small></li>
+            <li><span class="xp-life__ic"><img src="assets/icons/kubernetes-original.svg" alt="" /></span><b>Kubernetes</b><small>Deploy, scale &amp; maintain pods</small></li>
+            <li><span class="xp-life__ic">✅</span><b>Validation</b><small>Tested on 5 real pipelines</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>04</span> Skills</div>
+        <h2 class="section__title split-words">The stack behind <span class="grad">the systems.</span></h2>
+
+        <div class="ptable" data-reveal>
+          <div class="ptable__top">
+            <p class="ptable__sub"><b>60 skills</b> across six groups. Hover or tap a group to light it up.</p>
+            <div class="ptable__legend" id="ptLegend"></div>
+          </div>
+          <div class="ptable__grid" id="ptGrid"></div>
+        </div>
+
+        <div class="soft2" data-reveal>
+          <div class="soft2__intro">
+            <h3>Beyond the code: <span class="grad">professional skills</span></h3>
+            <div class="soft2__pills" id="softPills">
+              <button class="soft2__pill is-on" style="--c:var(--pink)" data-ev="Present ideas clearly to technical and non-technical people, and presented research at Springer and IEEE conferences.">Communication</button>
+              <button class="soft2__pill" style="--c:var(--cyan)" data-ev="Work daily with engineering and operations teams at Eli Lilly; 2nd runner-up at the RVITM Hackathon with my team.">Collaboration</button>
+              <button class="soft2__pill" style="--c:var(--orange)" data-ev="Break ambiguous problems into clear steps. A+ in Analysis and Design of Algorithms.">Problem solving</button>
+              <button class="soft2__pill" style="--c:var(--yellow)" data-ev="Reviewed and approved 500+ pull requests with a focus on quality and maintainability.">Attention to detail</button>
+              <button class="soft2__pill" style="--c:var(--green)" data-ev="Take features from idea to delivery, and stay with them after release.">Ownership</button>
+              <button class="soft2__pill" style="--c:var(--blue)" data-ev="Balance an MCA (8.88 CGPA) with an engineering internship at Eli Lilly.">Time management</button>
+              <button class="soft2__pill" style="--c:var(--violet)" data-ev="Picked up AWS, Neo4j and Amazon Bedrock on the job; 17 certifications and counting.">Fast learning</button>
+              <button class="soft2__pill" style="--c:var(--pink)" data-ev="First place in a national-level paper presentation competition.">Public speaking</button>
+              <button class="soft2__pill" style="--c:var(--cyan)" data-ev="Three published research papers across Springer, IEEE and JOIREM.">Analytical thinking</button>
+              <button class="soft2__pill" style="--c:var(--orange)" data-ev="Iterative delivery, sprints and feedback loops. A+ in Agile Software Development.">Agile mindset</button>
+              <button class="soft2__pill" style="--c:var(--green)" data-ev="Start from the user's needs. Hands-on Design Thinking Lab at RVCE.">Design thinking</button>
+              <button class="soft2__pill" style="--c:var(--yellow)" data-ev="Take initiative in hackathons and team projects, from first idea to working demo.">Leadership</button>
+            </div>
+          </div>
+          <div class="soft2__proof" id="softProof" aria-live="polite">
+            <p class="mono">Evidence</p>
+            <h4 id="softName">Communication</h4>
+            <p id="softEv">Present ideas clearly to technical and non-technical people, and presented research at Springer and IEEE conferences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (centre-focus carousel, no scroll pin) ============ -->
+    <section class="projects" id="projects">
+      <div class="projects__pin">
+        <div class="container">
+          <div class="projects__head">
+          <div>
+            <div class="eyebrow" data-reveal><span>05</span> Projects</div>
+            <h2 class="section__title" data-reveal>Things I've <span class="grad">built.</span></h2>
+          </div>
+          <p class="muted projects__lede" data-reveal>17 projects, from multi-agent GenAI platforms to research prototypes. Each card shows the problem, what I built and the measured result.</p>
+        </div>
+          <div class="projects__bar">
+            <div class="pfilter" role="tablist" aria-label="Filter projects by focus">
+          <button class="is-on" data-f="all">All <sup>17</sup></button>
+          <button data-f="fsai">Full-stack AI</button>
+          <button data-f="fs">Full-stack</button>
+          <button data-f="ml">Machine learning</button>
+          <button data-f="dl">Deep learning · NLP</button>
+          <button data-f="research">Research · Algorithms</button>
+        </div>
+            <p class="mono projects__count"><b id="pcur">01</b> / <span id="ptot">17</span></p>
+          </div>
+        </div>
+        <div class="pstage" id="pstage">
+          <article class="pslide is-feat" data-cat="fsai" style="--c: var(--green)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>indus-mind.ai/dashboard</span></div>
+              <div class="pslide__img"><img src="assets/projects/indus.webp" alt="Indus Mind AI operations dashboard with machine health, downtime and AI recommendations" loading="lazy" width="1100" height="688"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pfeat__star">★ Best project</span><span class="pj__focus">Full-stack AI</span><span class="pj__date mono">Jul 2026 · ET Hackathon</span></div>
+              <h3>Indus Mind AI <span class="muted">Industrial operating brain</span></h3>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Plant knowledge sits in manuals, SOPs, work orders and incident reports. Engineers lose hours looking for answers and repeat old failures.</p></div>
+              <div><em>Solution</em><p>Documents are OCR-parsed into a Neo4j knowledge graph built on an ISO 14224 / ISA-95 ontology, plus ChromaDB vectors. 7 specialist agents answer questions through RAG, with citations.</p></div></div>
+              <ul class="pj__list">
+              <li>Asset DNA, risk radar, failure replay and a what-if simulator ("What if Boiler 2 stops tomorrow?")</li>
+              <li>Voice copilot, plus a mobile PWA with offline field reports and QR scan</li>
+              <li>FastAPI gateway with JWT, 12 REST APIs, Docker Compose with PostgreSQL and Neo4j</li>
+            </ul>
+              <div class="pfeat__stats">
+              <div><strong>7</strong><span>specialist agents</span></div>
+              <div><strong>20+</strong><span>modules shipped</span></div>
+              <div><strong>3/3</strong><span>build tiers delivered</span></div>
+            </div>
+              <div class="tags"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Neo4j</span><span>ChromaDB</span><span>PostgreSQL</span><span>LLM · RAG</span><span>Docker</span></div>
+              <div class="pj__links">
+              <a class="pj__btn" href="https://github.com/123spandu/Indus-Mind-AI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+              <span class="pj__btn pj__btn--off" title="Not deployed yet">Live demo · soon</span>
+            </div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fsai" style="--c: var(--violet)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>analyst.ai</span></div>
+              <div class="pslide__img"><img src="assets/projects/analyst.webp" alt="GenAI Data Analyst dashboard" loading="lazy"><img class="pj__alt" src="assets/projects/analyst2.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Full-stack AI</span><span class="pj__date mono">May – Aug 2026</span></div>
+              <h3>GenAI-Powered Data Analyst</h3>
+              <div class="pj__impact"><strong>~90%</strong><span>less manual analysis · ~80% faster reports</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Business users wait on analysts for SQL queries and spreadsheet work just to answer simple questions about their data.</p></div><div><em>Solution</em><p>Ask in plain English and specialist agents plan, query, analyse and chart the answer, cutting time-to-insight from minutes to seconds.</p></div></div>
+              <ul class="pj__list"><li>Orchestrator routes each question to a CSV (Pandas), SQL or Report-Writer agent</li><li>RAG over ChromaDB plus Gemini 2.0 Flash, returning charts and PDF reports</li><li>React + Spring Boot (Firebase auth) + Python AI service, extended from the open-source Multi-Agent-Automation base</li></ul>
+              <div class="tags"><span>React</span><span>Spring Boot</span><span>Python</span><span>Gemini</span><span>ChromaDB</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/GenAI-Powered-Data-Analyst-Multi-Agent-System-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a><span class="pj__btn pj__btn--off">Live demo · soon</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fsai ml" style="--c: var(--pink)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>identitysphere.ai</span></div>
+              <div class="pslide__img"><img src="assets/projects/soc.webp" alt="IdentitySphere AI landing page" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Full-stack AI · Security</span><span class="pj__date mono">Jun 2026 · Hackathon</span></div>
+              <h3>Identity Guardian AI</h3>
+              <div class="pj__impact"><strong>3 → 1</strong><span>AD, AWS IAM and Okta accounts resolved to one identity</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>One employee holds accounts on many platforms. Nested groups hide admin rights, and dormant accounts go unnoticed, which creates audit and breach risk.</p></div><div><em>Solution</em><p>An AI identity platform that links accounts, traces every privilege path for auditors and flags anomalous or over-privileged identities.</p></div></div>
+              <ul class="pj__list"><li>Fuzzy identity resolver (Levenshtein similarity &gt; 90) merges accounts into a global ID</li><li>NetworkX identity graph plus DFS effective-privilege calculator with explainable paths</li><li>Isolation Forest combined with rule-based dormancy and breadth scoring for a composite risk score</li></ul>
+              <div class="tags"><span>Python</span><span>NetworkX</span><span>scikit-learn</span><span>React</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Code on request</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fs" style="--c: var(--cyan)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>rvce-connect</span></div>
+              <div class="pslide__img"><img src="assets/projects/rvce.webp" alt="RVCE Connect campus feed" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Full-stack · PWA</span><span class="pj__date mono">Jul 2026 · Team</span></div>
+              <h3>RVCE Connect</h3>
+              <div class="pj__impact"><strong>40%</strong><span>targeted cut in manual campus comms</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Notices are scattered across WhatsApp groups and boards. Students miss updates, and anyone can spam the chats.</p></div><div><em>Solution</em><p>One official PWA feed where only publishers post, and students subscribe to the departments and clubs they care about.</p></div></div>
+              <ul class="pj__list"><li>Role-locked portals for Admin, Publisher and Viewer, with JWT re-checked against live DB roles</li><li>Department and club boards, Web Push alerts and scheduled publishing</li><li>Background job expires and archives notices every 5 minutes; installable and offline-ready</li></ul>
+              <div class="tags"><span>Node.js</span><span>Express</span><span>MySQL</span><span>JWT</span><span>Service Workers</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/RVCE_FORUM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a><span class="pj__btn pj__btn--off">Live demo · soon</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="ml fs" style="--c: var(--green)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>agrisphere</span></div>
+              <div class="pslide__img"><img src="assets/projects/agri.webp" alt="AgriSphere smart farming assistant" loading="lazy"><img class="pj__alt" src="assets/projects/agri2.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Machine learning · Web</span><span class="pj__date mono">Apr – May 2025 · Internship</span></div>
+              <h3>AgriSphere · Smart Farming</h3>
+              <div class="pj__impact"><strong>99.55%</strong><span>crop-recommendation accuracy (Random Forest)</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Small farmers choose crops, fertiliser and irrigation by guesswork, which loses yield and wastes water and inputs.</p></div><div><em>Solution</em><p>A 9-module decision-support platform that turns soil, weather and leaf images into clear recommendations.</p></div></div>
+              <ul class="pj__list"><li>Compared 7 classifiers; Random Forest reached 99.55% for crops and 100% for fertiliser</li><li>CNN plant-disease detection from leaf images, built on the AgriSens codebase</li><li>Weather (OpenWeatherMap), irrigation scheduler, sowing calendar and market-trend analyser</li></ul>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Keras CNN</span><span>Flask</span><span>Streamlit</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Crop_recommendation" target="_blank" rel="noopener">Crop ↗</a><a class="pj__btn" href="https://github.com/123spandu/plant_Disease_Identification" target="_blank" rel="noopener">Disease ↗</a><a class="pj__btn" href="https://github.com/123spandu/smart_irrigation_schedular" target="_blank" rel="noopener">Irrigation ↗</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fs" style="--c: var(--orange)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>laya.app</span></div>
+              <div class="pslide__img"><img src="assets/projects/laya.webp" alt="Laya food donation platform home page" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Full-stack · Real-time</span><span class="pj__date mono">May 2026 · Team</span></div>
+              <h3>Laya · Food Donation</h3>
+              <div class="pj__impact"><strong>Live</strong><span>delivery-agent tracking for donors via Firestore listeners</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Surplus food expires before it reaches NGOs, and donors can't see who is collecting their donation.</p></div><div><em>Solution</em><p>A platform connecting donors, NGOs and volunteers, with transparent and trusted live delivery hand-offs.</p></div></div>
+              <ul class="pj__list"><li>Built the delivery-agent identity feature: photo, name and vehicle number shown to donors</li><li>Real-time Firestore listeners update the donor dashboard the moment a volunteer accepts</li><li>Privacy rules: agent details visible only to the assigned donor during an active delivery</li></ul>
+              <div class="tags"><span>React</span><span>TypeScript</span><span>Firebase</span><span>Firestore</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Laya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a><span class="pj__btn pj__btn--off">Live demo · soon</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="research" style="--c: var(--yellow)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>pso-placement</span></div>
+              <div class="pslide__img"><img src="assets/projects/pso.webp" alt="Load distribution chart, baseline versus PSO optimised" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Research · Optimisation</span><span class="pj__date mono">Feb 2026</span></div>
+              <h3>PSO Data Placement</h3>
+              <div class="pj__impact"><strong>82.5%</strong><span>reduction in storage load variance</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Naive data placement overloads some storage nodes and wastes energy on others in distributed systems.</p></div><div><em>Solution</em><p>Particle Swarm Optimisation searches for energy-aware, load-balanced placements of hot and cold data.</p></div></div>
+              <ul class="pj__list"><li>Single fitness function for load balance, energy, overload and under-use penalties</li><li>Hot and cold data placement with heat-map and convergence analysis</li><li>Overload penalties eliminated as data size and node count scale up</li></ul>
+              <div class="tags"><span>Python</span><span>PSO</span><span>NumPy</span><span>Distributed Systems</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Data-Placement-in-Distributed-Storage-Systems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="research" style="--c: var(--blue)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>CampusNav.java</span></div>
+              <div class="pslide__img"><img src="assets/projects/nav.webp" alt="RVCE Campus Navigation Java app" loading="lazy"><img class="pj__alt" src="assets/projects/nav2.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Algorithms · Java</span><span class="pj__date mono">May – Jul 2026</span></div>
+              <h3>RVCE Campus Navigation</h3>
+              <div class="pj__impact"><strong>14 · 28</strong><span>campus locations · walkable paths modelled</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>New students and visitors struggle to find the shortest walking route between campus buildings.</p></div><div><em>Solution</em><p>A Swing desktop app that models the campus as a graph and visualises the shortest routes and how they are computed.</p></div></div>
+              <ul class="pj__list"><li>Dijkstra (min-heap) and Floyd-Warshall run side by side on a weighted graph</li><li>Step-by-step trace (VISIT, RELAX, UPDATE) with map highlighting</li><li>Benchmark tab compares runtimes over repeated iterations</li></ul>
+              <div class="tags"><span>Java</span><span>Swing</span><span>Dijkstra</span><span>Floyd-Warshall</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Campus_Navigation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="dl" style="--c: var(--cyan)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>yolov5 · detect</span></div>
+              <div class="pslide__img"><img src="assets/projects/sea.webp" alt="YOLOv5 detecting an underwater mine near a ship" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Deep learning · Vision</span><span class="pj__date mono">Jan – Feb 2026</span></div>
+              <h3>Sea Mine Detection</h3>
+              <div class="pj__impact"><strong>YOLOv5</strong><span>real-time object detection on aerial and underwater imagery</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Finding sea mines by manual visual or sonar inspection is slow and dangerous for crews.</p></div><div><em>Solution</em><p>A YOLOv5 detector trained on real and synthetic images that flags mines automatically.</p></div></div>
+              <ul class="pj__list"><li>Wrote a synthetic image generator to expand scarce mine training data</li><li>Custom dataset split, label analysis and correlogram before training</li><li>Bounding-box detection with confidence on real sea imagery</li></ul>
+              <div class="tags"><span>Python</span><span>PyTorch</span><span>YOLOv5</span><span>OpenCV</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Code on request</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="research" style="--c: var(--violet)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>swarm-architecture</span></div>
+              <div class="pslide__img"><img src="assets/projects/underwater.webp" alt="Layered architecture of an underwater drone swarm" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Research · Swarm AI</span><span class="pj__date mono">Nov 2025</span></div>
+              <h3>Underwater Mine-Detection Swarm</h3>
+              <div class="pj__impact"><strong>PSO + ACO</strong><span>hybrid metaheuristic for joint scheduling and path planning</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Studies treat swarm task scheduling and path planning separately, which limits how efficiently drones coordinate.</p></div><div><em>Solution</em><p>An underwater drone swarm that jointly optimises both to find mines and deliver payloads.</p></div></div>
+              <ul class="pj__list"><li>4-layer design: mission control, swarm intelligence, drone autonomy, simulation</li><li>Camera, sonar, IMU and depth sensors feed obstacle avoidance and an energy monitor</li><li>Gazebo + ROS simulation with underwater physics and currents</li></ul>
+              <div class="tags"><span>PSO</span><span>ACO</span><span>ROS</span><span>Gazebo</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Research proposal</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="research" style="--c: var(--green)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>digital-twin</span></div>
+              <div class="pslide__img"><img src="assets/projects/twin.webp" alt="Agriculture digital twin title slide" loading="lazy"><img class="pj__alt" src="assets/projects/twin2.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Research · IoT + AI</span><span class="pj__date mono">Mar 2025 · Internship</span></div>
+              <h3>Agriculture Digital Twin</h3>
+              <div class="pj__impact"><strong>20–40%</strong><span>projected cut in water use · +10–20% yield</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Jackfruit farmers face erratic yields, post-harvest waste and heavy, untracked use of water and chemicals.</p></div><div><em>Solution</em><p>A digital twin that simulates soil, crop and weather conditions to guide irrigation, fertiliser and pest control.</p></div></div>
+              <ul class="pj__list"><li>Virtual farm model from IoT sensors, satellite data and AI predictions</li><li>Projected 15–30% less fertiliser and 25–40% less pesticide</li><li>Full cost, revenue and risk-mitigation model for jackfruit processing</li></ul>
+              <div class="tags"><span>Digital Twin</span><span>IoT</span><span>Predictive AI</span><span>Business Model</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Research report</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="ml" style="--c: var(--pink)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>attrition · ROC</span></div>
+              <div class="pslide__img"><img src="assets/projects/attr.webp" alt="ROC curves for SVM attrition classifier" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Machine learning · Big data</span><span class="pj__date mono">Dec 2024</span></div>
+              <h3>Employee Attrition &amp; Retention</h3>
+              <div class="pj__impact"><strong>0.99</strong><span>best ROC-AUC (SVM, retraining class)</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>HR teams react to attrition too late and can't tell whether to retrain, redeploy or let go.</p></div><div><em>Solution</em><p>Multi-class models that predict the best retention action per employee, weighted by business value.</p></div></div>
+              <ul class="pj__list"><li>Compared Random Forest, Logistic Regression, SVM and GBM</li><li>Scaled from 1.4k to 3k employee records (IBM HR data)</li><li>Profit-weighted accuracy per action: layoff, redeploy, retrain</li></ul>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>SVM</span><span>GBM</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Code on request</span></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="ml" style="--c: var(--blue)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>aqi · decision tree</span></div>
+              <div class="pslide__img"><img src="assets/projects/aqi.webp" alt="Decision tree for AQI classification" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Machine learning</span><span class="pj__date mono">Jan – Feb 2026</span></div>
+              <h3>AQI Classification</h3>
+              <div class="pj__impact"><strong>~29k</strong><span>city-day records classified as low or high risk</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Raw pollutant readings don't tell citizens or agencies when air quality becomes a health risk.</p></div><div><em>Solution</em><p>An interpretable decision tree that flags high-risk AQI days from pollutant levels.</p></div></div>
+              <ul class="pj__list"><li>Hybrid impurity: α·Entropy + (1−α)·Gini</li><li>Optimal PM2.5 threshold found by maximising information gain</li><li>IQR outlier treatment; PM2.5 identified as the dominant feature</li></ul>
+              <div class="tags"><span>Python</span><span>Decision Tree</span><span>Pandas</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Air-Quality-Index-AQI-Classification-Using-Decision-Tree" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="ml" style="--c: var(--orange)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>streamlit · predict</span></div>
+              <div class="pslide__img"><img src="assets/projects/ads.webp" alt="Purchase Prediction Streamlit app" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Machine learning · App</span><span class="pj__date mono">Feb 2026</span></div>
+              <h3>Social Ads Purchase Prediction</h3>
+              <div class="pj__impact"><strong>92%</strong><span>test accuracy (Gini and Entropy trees)</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Ad budgets are wasted on users who are unlikely to buy.</p></div><div><em>Solution</em><p>Predicts purchase intent from gender, age and salary so campaigns target likely buyers.</p></div></div>
+              <ul class="pj__list"><li>Compared Gini and Entropy decision trees on the same 75/25 split</li><li>Feature importance shows age drives about 52% of the decision</li><li>Interactive Streamlit app for live predictions</li></ul>
+              <div class="tags"><span>Python</span><span>scikit-learn</span><span>Streamlit</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Social-Network-Ads---Decision-Tree" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="dl" style="--c: var(--yellow)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>twitter · nlp</span></div>
+              <div class="pslide__img"><img src="assets/projects/twitter.webp" alt="Sentiment distribution across top brands" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">NLP · Analytics</span><span class="pj__date mono">Nov 2024</span></div>
+              <h3>Twitter Brand Sentiment</h3>
+              <div class="pj__impact"><strong>70k+</strong><span>tweets analysed across brands and games</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Brands can't read public opinion hidden in large volumes of unstructured social posts.</p></div><div><em>Solution</em><p>An NLP pipeline that scores and visualises brand perception on Twitter.</p></div></div>
+              <ul class="pj__list"><li>Text cleaning, lemmatisation and sentiment scoring</li><li>Brand-level positive / negative / neutral breakdowns</li><li>Word clouds and trend visuals for each sentiment</li></ul>
+              <div class="tags"><span>Python</span><span>NLTK</span><span>Pandas</span><span>Seaborn</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Twitter_NLP_Analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fs" style="--c: var(--violet)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>Payroll.java</span></div>
+              <div class="pslide__img"><img src="assets/projects/payroll.webp" alt="Payroll Management System Swing form" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Java · OOP</span><span class="pj__date mono">Feb 2026</span></div>
+              <h3>Payroll Management System</h3>
+              <div class="pj__impact"><strong>4</strong><span>employee types with automatic salary rules</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Manual salary calculation across different employee types is slow and error-prone.</p></div><div><em>Solution</em><p>A desktop payroll app where each employee class computes its own pay.</p></div></div>
+              <ul class="pj__list"><li>Inheritance and polymorphism for full-time, part-time, contract and intern staff</li><li>Encapsulated salary logic per employee class</li><li>Interactive Swing GUI to add and list employees</li></ul>
+              <div class="tags"><span>Java</span><span>Swing</span><span>OOP</span></div>
+              <div class="pj__links"><a class="pj__btn" href="https://github.com/123spandu/Payroll_Management_System_Using_oops_concept__in_Java" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+            </div>
+          </article>
+          <article class="pslide" data-cat="fs" style="--c: var(--blue)">
+            <div class="pslide__visual">
+              <div class="pj__bar"><i></i><i></i><i></i><span>forage · walmart</span></div>
+              <div class="pslide__img"><img src="assets/projects/walmart.webp" alt="Walmart Global Tech job simulation certificate" loading="lazy"></div>
+            </div>
+            <div class="pslide__body">
+              <div class="pj__meta"><span class="pj__focus">Software engineering</span><span class="pj__date mono">Jun 2024</span></div>
+              <h3>Walmart Advanced SWE Simulation</h3>
+              <div class="pj__impact"><strong>4/4</strong><span>engineering tasks completed (Forage)</span></div>
+              <div class="pfeat__psi"><div><em>Problem</em><p>Real-world tasks from Walmart Global Tech's advanced software engineering team.</p></div><div><em>Solution</em><p>Solutions covering data structures, software design, database design and ETL.</p></div></div>
+              <ul class="pj__list"><li>Implemented a heap-based priority queue</li><li>Designed UML class and ER database diagrams</li><li>Wrote a Python data-munging pipeline into SQLite</li></ul>
+              <div class="tags"><span>Java</span><span>Python</span><span>UML</span><span>SQL</span></div>
+              <div class="pj__links"><span class="pj__btn pj__btn--off">Certificate</span></div>
+            </div>
+          </article>
+          <article class="pslide pslide--mini" data-cat="all" style="--c: var(--pink)">
+            <div class="pslide__body">
+              <span class="mono muted">+ Also on GitHub</span>
+              <h3>Analytics &amp; study repos</h3>
+              <div class="pmini"><a href="https://github.com/123spandu/Udemy_Sales_Analysis" target="_blank" rel="noopener"><b>Udemy Sales</b><span>Python · Power BI · Nov 2024</span></a><a href="https://github.com/123spandu/Amazon_Sales_Analytics" target="_blank" rel="noopener"><b>Amazon Sales</b><span>Analytics · Nov 2024</span></a><a href="https://github.com/123spandu/Bankloan" target="_blank" rel="noopener"><b>Bank Loan</b><span>Analytics · Dec 2024</span></a><a href="https://github.com/123spandu/Large_Language_Model" target="_blank" rel="noopener"><b>LLM Study Notes</b><span>Transformers · RAG · May 2026</span></a><a href="https://github.com/123spandu/FSAD_Lab" target="_blank" rel="noopener"><b>FSAD Lab</b><span>JavaScript · Dec 2026</span></a><a href="#research"><b>DoS / DDoS Detection</b><span>ML · published → Research</span></a></div>
+              <a class="pj__btn" href="https://github.com/123spandu?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>All repositories</a>
+            </div>
+          </article>
+        </div>
+        <div class="pnav">
+          <button class="parrow" id="pprev" aria-label="Previous project">←</button>
+          <div class="pdots" id="pdots" aria-label="Jump to project"></div>
+          <button class="parrow" id="pnext" aria-label="Next project">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>06</span> Research</div>
+        <h2 class="section__title split-words">Published <span class="grad">research.</span></h2>
+        <div class="lab" data-reveal>
+          <div class="lab__index">
+            <p class="lab__sum">Peer-reviewed work across <b>cybersecurity</b>, <b>AI for people analytics</b> and <b>computer vision</b>. <span class="hide-sm">Pick a paper to bring it to the top of the stack.</span></p>
+            <div class="lab__stats">
+              <div><strong>3</strong><span>Published papers</span></div>
+              <div><strong>2</strong><span>Conferences</span></div>
+              <div><strong>1</strong><span>Journal</span></div>
+            </div>
+            <ol class="lab__list" id="paperList">
+              <li><button class="lab__item is-active" data-i="0" style="--c:var(--blue)"><span class="lab__logo"><img src="assets/icons/pub-springer.svg" alt="Springer" /></span><span class="lab__txt"><strong>Swarm intelligence vs DoS / DDoS attacks</strong><em class="mono">Springer LNNS · 2025 · Cybersecurity</em></span><span class="lab__bar"></span></button><a class="lab__ext" href="https://doi.org/10.1007/978-981-96-2694-6_43" target="_blank" rel="noopener" aria-label="Open the publication on Springer" title="Open on Springer">↗</a></li>
+              <li><button class="lab__item" data-i="1" style="--c:var(--pink)"><span class="lab__logo"><img src="assets/icons/pub-ieee.svg" alt="IEEE" /></span><span class="lab__txt"><strong>Layoffs vs workforce strategies: a cost-benefit analysis</strong><em class="mono">IEEE ICEI · 2024 · Machine Learning</em></span><span class="lab__bar"></span></button><a class="lab__ext" href="https://doi.org/10.1109/ICEI64305.2024.10912093" target="_blank" rel="noopener" aria-label="Open the publication on IEEE Xplore" title="Open on IEEE Xplore">↗</a></li>
+              <li><button class="lab__item" data-i="2" style="--c:var(--green)"><span class="lab__logo"><img src="assets/icons/pub-joirem.png" alt="JOIREM" /></span><span class="lab__txt"><strong>Transfer learning for weather scene recognition</strong><em class="mono">JOIREM journal · 2026 · Computer Vision</em></span><span class="lab__bar"></span></button><a class="lab__ext" href="https://doi.org/10.5281/zenodo.24552554" target="_blank" rel="noopener" aria-label="Open the publication on Zenodo" title="Open on Zenodo">↗</a></li>
+            </ol>
+          </div>
+
+          <div class="lab__stage" id="paperStage">
+            <article class="paper" data-i="0" data-pos="0" style="--c:#2563eb">
+              <div class="paper__band"></div>
+              <div class="paper__head mono"><span>Springer · LNNS · 2025</span><span>Conference paper</span></div>
+              <h3 class="paper__title"><a href="https://doi.org/10.1007/978-981-96-2694-6_43" target="_blank" rel="noopener">Swarm-Based Approaches for Network Security to Detect and Optimize DoS and DDoS Attack</a></h3>
+              <p class="paper__authors">Rashmi Benni, <b>Spandana N</b>, Uma Hiremath</p>
+              <p class="paper__aff">Lecture Notes in Networks and Systems · Fifth Congress on Intelligent Systems (CIS 2024), CHRIST University, Bengaluru · pp. 653–677 · Springer Nature</p>
+              <p class="paper__abs"><b>Summary.</b> Compares swarm-intelligence algorithms, including particle swarm and ant colony optimisation, to detect and mitigate DoS and DDoS attacks and keep networks resilient through optimised routing and resource allocation.</p>
+              <div class="paper__result"><strong>25</strong><span>pages in Springer's Lecture Notes in Networks and Systems</span></div>
+              <div class="paper__kw"><span>Swarm Intelligence</span><span>Particle Swarm</span><span>Ant Colony</span><span>DDoS Mitigation</span></div>
+              <div class="paper__body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="paper__foot"><button class="cert-btn cert-btn--sm" data-certs="cis2024" data-cursor="View" style="--c:#2563eb"><span>View certificate</span></button><a class="paper__link mono" href="https://doi.org/10.1007/978-981-96-2694-6_43" target="_blank" rel="noopener">Read on publisher ↗</a></div>
+              <span class="paper__seal" aria-hidden="true"><small>Published</small><b>Springer</b></span>
+            </article>
+            <article class="paper" data-i="1" data-pos="1" style="--c:#db2777">
+              <div class="paper__band"></div>
+              <div class="paper__head mono"><span>IEEE · ICEI 2024</span><span>Conference paper</span></div>
+              <h3 class="paper__title"><a href="https://doi.org/10.1109/ICEI64305.2024.10912093" target="_blank" rel="noopener">A Cost-Benefit Analysis of Employee Layoffs versus Workforce Management Strategies: Assessing Financial Impacts and Organizational Profitability</a></h3>
+              <p class="paper__authors"><b>Spandana N</b>, Rashmi Benni</p>
+              <p class="paper__aff">IEEE Conference on Engineering Informatics (ICEI 2024) · 20 November 2024 · pp. 1–8 · IEEE Xplore</p>
+              <p class="paper__abs"><b>Summary.</b> Compares layoffs with alternatives such as flexible staffing and retraining, using Logistic Regression, SVM and Random Forests to forecast their financial impact and effect on profitability.</p>
+              <div class="paper__result"><strong>3</strong><span>ML models compared: Logistic Regression, SVM, Random Forest</span></div>
+              <div class="paper__kw"><span>Machine Learning</span><span>Random Forest</span><span>SVM</span><span>Workforce Analytics</span></div>
+              <div class="paper__body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="paper__foot"><a class="paper__link mono" href="https://doi.org/10.1109/ICEI64305.2024.10912093" target="_blank" rel="noopener">Read on publisher ↗</a></div>
+              <span class="paper__seal" aria-hidden="true"><small>Published</small><b>IEEE</b></span>
+            </article>
+            <article class="paper" data-i="2" data-pos="2" style="--c:#059669">
+              <div class="paper__band"></div>
+              <div class="paper__head mono"><span>JOIREM · Vol. 4 (11) · 2026</span><span>Journal article</span></div>
+              <h3 class="paper__title"><a href="https://doi.org/10.5281/zenodo.24552554" target="_blank" rel="noopener">A Controlled and Efficiency-Aware Transfer Learning Framework for Multi-Class Weather Scene Recognition Under Adverse Visual Conditions</a></h3>
+              <p class="paper__authors">Dr. Divya T. L, Spurthy V, <b>Spandana N</b></p>
+              <p class="paper__aff">Journal Publication of International Research for Engineering and Management · ISSN (O) 3107-6696 · pp. 1–16 · November 2026</p>
+              <p class="paper__abs"><b>Summary.</b> Compares a CNN trained from scratch with frozen VGG19, ResNet50 and MobileNetV2 backbones for five-class weather recognition (cloudy, foggy, rainy, shine, sunrise) on 1,530 images.</p>
+              <div class="paper__result"><strong>90.85%</strong><span>validation accuracy with frozen ResNet50, the smallest generalisation gap</span></div>
+              <div class="paper__kw"><span>Transfer Learning</span><span>ResNet50</span><span>VGG19</span><span>Computer Vision</span></div>
+              <div class="paper__body" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="paper__foot"><button class="cert-btn cert-btn--sm" data-certs="joirem" data-cursor="View" style="--c:#059669"><span>View certificate</span></button><a class="paper__link mono" href="https://doi.org/10.5281/zenodo.24552554" target="_blank" rel="noopener">Read on publisher ↗</a></div>
+              <span class="paper__seal" aria-hidden="true"><small>Published</small><b>JOIREM</b></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>07</span> Certifications</div>
+        <h2 class="section__title split-words">Always <span class="grad">learning.</span></h2>
+        <div class="vault" data-reveal>
+          <div class="vault__head">
+            <p class="vault__sub"><b>17 credentials from 7 issuers</b>, from programming languages to cloud, AI and data. <span class="hide-sm">Hover a credential to see the certificate and what I took away from it.</span><span class="show-sm">Tap a credential to preview it.</span></p>
+            <div class="vault__filters" id="credFilters" role="toolbar" aria-label="Filter credentials"></div>
+          </div>
+          <div class="vault__body">
+            <div class="vault__list" id="credList"></div>
+            <aside class="vview" id="credView" aria-live="polite">
+              <div class="vview__frame" id="credFrame">
+                <span class="vview__count mono" id="credCount">01 / 17</span>
+                <div class="vview__mat"><img id="credImg" alt="" /><div class="vview__ph" id="credPh"></div></div>
+                <span class="vview__sheen" aria-hidden="true"></span>
+                <span class="vview__seal" aria-hidden="true">✓</span>
+              </div>
+              <div class="vview__info">
+                <div class="vview__meta"><span class="vview__issuer" id="credIssuer"></span><span class="mono" id="credDate"></span></div>
+                <h3 id="credTitle"></h3>
+                <p class="vview__label mono">What I learned</p>
+                <ul class="vview__points" id="credPoints"></ul>
+                <div class="vview__actions">
+                  <button class="cert-btn magnetic" id="credOpen" data-cursor="View"><span>View full certificate</span></button>
+                  <a class="vview__verify mono" id="credVerify" target="_blank" rel="noopener">Verify online ↗</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>08</span> Contact</div>
+        <div class="contact__grid">
+          <div>
+            <div class="avail" data-reveal><span class="pulse-dot"></span> Available for full-time SDE, Full-Stack &amp; AI Engineer roles</div>
+            <h2 class="contact__title">
+              <span class="split-words">Let's build</span><br />
+              <span class="grad split-words">what's next.</span>
+            </h2>
+            <p class="contact__lead" data-reveal>
+              I'm looking for a role where I can <strong>create real impact for the company</strong> while growing into a
+              strong engineer alongside great people. I'm <strong>open-minded, quick to adapt</strong> to new teams, tools and ways of working,
+              and I care as much about the team's success as my own.
+            </p>
+          </div>
+          <div class="promise" data-reveal>
+            <p class="promise__title">My promise to you if I join your team</p>
+            <ul class="vlist">
+              <li class="vpoint is-open" style="--c:var(--orange)" tabindex="0">
+                <span class="vpoint__dot">🚀</span>
+                <div class="vpoint__body"><h4>I'll ramp up and ship from sprint one</h4><p>At Eli Lilly I onboarded onto AWS Glue, Lambda, Neo4j and Amazon Bedrock and shipped automation the team uses daily. I'll get productive in your codebase, CI/CD pipeline and domain just as fast.</p></div>
+              </li>
+              <li class="vpoint" style="--c:var(--pink)" tabindex="0">
+                <span class="vpoint__dot">🎯</span>
+                <div class="vpoint__body"><h4>I'll own features end to end</h4><p>From requirements and system design to APIs, frontend, testing, deployment and monitoring. I'll own the full SDLC of every ticket and verify it in production, not just merge the PR.</p></div>
+              </li>
+              <li class="vpoint" style="--c:var(--cyan)" tabindex="0">
+                <span class="vpoint__dot">🤝</span>
+                <div class="vpoint__body"><h4>I'll collaborate the Agile way</h4><p>Clear updates in stand-ups, early flags on blockers and risks, well-documented PRs and tickets, and pairing to unblock teammates across frontend, backend and data.</p></div>
+              </li>
+              <li class="vpoint" style="--c:var(--green)" tabindex="0">
+                <span class="vpoint__dot">🌱</span>
+                <div class="vpoint__body"><h4>I'll learn fast from code review</h4><p>I'll adapt to your tech stack, coding standards and Git workflow, and treat every code review comment as a learning opportunity rather than a debate.</p></div>
+              </li>
+              <li class="vpoint" style="--c:var(--violet)" tabindex="0">
+                <span class="vpoint__dot">🛡️</span>
+                <div class="vpoint__body"><h4>I'll ship clean, tested, maintainable code</h4><p>I've reviewed and approved 500+ pull requests. I'll write modular, readable code with unit and integration tests, follow SOLID principles, and leave the codebase better than I found it.</p></div>
+              </li>
+              <li class="vpoint" style="--c:var(--yellow)" tabindex="0">
+                <span class="vpoint__dot">💡</span>
+                <div class="vpoint__body"><h4>I'll bring AI & cloud know-how</h4><p>17 certifications across Python, React, AWS, Azure, ML and Deep Learning. I'll bring practical ideas on LLMs, multi-agent systems and cloud-native architecture to the team.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="why-tracker" data-reveal>
+            <p class="why-tracker__label mono">★ Why hire me <span>hover a point</span></p>
+            <div class="why-steps" role="tablist" aria-label="Why hire me">
+              <span class="why-steps__line"><i></i></span>
+              <button class="why-step is-active" data-step="0" role="tab" aria-selected="true" style="--c:var(--orange)"><span class="why-step__dot">01</span><span class="why-step__name">Engineering at Scale</span></button><button class="why-step" data-step="1" role="tab" aria-selected="false" style="--c:var(--pink)"><span class="why-step__dot">02</span><span class="why-step__name">Full-Stack &amp; AI Engineering</span></button><button class="why-step" data-step="2" role="tab" aria-selected="false" style="--c:var(--cyan)"><span class="why-step__dot">03</span><span class="why-step__name">Engineering Quality</span></button><button class="why-step" data-step="3" role="tab" aria-selected="false" style="--c:var(--green)"><span class="why-step__dot">04</span><span class="why-step__name">Proven Performance</span></button>
+            </div>
+            <div class="why-stage"><article class="why-card is-active is-in" data-panel="0" role="tabpanel" style="--c:var(--orange)">
+            <div class="why-card__top">
+              <span class="why-card__num">01</span>
+              <span class="why-card__icon">☁️</span>
+            </div>
+            <h3>Engineering at Scale</h3>
+            <p>Experience working with enterprise-scale cloud infrastructure at <b>Eli Lilly</b>, across <b>10,000+ AWS Glue jobs</b> and <b>8,000+ Lambda functions</b>, developing automation for complex system dependencies and operational visibility.</p>
+            <div class="why-vis why-vis--scale" aria-hidden="true">
+              <div class="meter"><div class="meter__head"><span>AWS Glue jobs</span><b>10,000+</b></div><div class="meter__bar"><i style="--w:100%"></i></div></div>
+              <div class="meter"><div class="meter__head"><span>Lambda functions</span><b>8,000+</b></div><div class="meter__bar"><i style="--w:80%"></i></div></div>
+              <div class="nodes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article><article class="why-card" data-panel="1" role="tabpanel" style="--c:var(--pink)">
+            <div class="why-card__top">
+              <span class="why-card__num">02</span>
+              <span class="why-card__icon">🧠</span>
+            </div>
+            <h3>Full-Stack &amp; AI Engineering</h3>
+            <p>Build end-to-end software solutions connecting <b>frontend, backend, databases and cloud services</b>, with hands-on experience integrating <b>LLMs, multi-agent systems and Amazon Bedrock</b> into practical workflows.</p>
+            <div class="why-vis why-vis--stack" aria-hidden="true">
+              <div class="layer" style="--lc:var(--blue)"><span>Frontend</span><em>React · JavaScript</em></div>
+              <div class="layer" style="--lc:var(--green)"><span>Backend</span><em>Spring Boot · FastAPI · Node</em></div>
+              <div class="layer" style="--lc:var(--orange)"><span>Data</span><em>PostgreSQL · MySQL · Neo4j</em></div>
+              <div class="layer" style="--lc:var(--cyan)"><span>Cloud</span><em>AWS Lambda · Glue · S3</em></div>
+              <div class="layer layer--ai" style="--lc:var(--pink)"><span>AI</span><em>Bedrock · LLMs · Agents</em></div>
+              <i class="stack-pulse"></i>
+            </div>
+          </article><article class="why-card" data-panel="2" role="tabpanel" style="--c:var(--cyan)">
+            <div class="why-card__top">
+              <span class="why-card__num">03</span>
+              <span class="why-card__icon">✅</span>
+            </div>
+            <h3>Engineering Quality</h3>
+            <p>Reviewed and approved <b>500+ pull requests</b>, bringing practical experience in <b>code reviews, maintainability, collaborative development</b> and engineering standards.</p>
+            <div class="why-vis why-vis--prs" aria-hidden="true">
+              <div class="pr"><span class="pr__dot"></span><code>feat: dependency scanner for Glue jobs</code><em>✓ Approved</em></div>
+              <div class="pr"><span class="pr__dot"></span><code>fix: handle missing S3 targets</code><em>✓ Approved</em></div>
+              <div class="pr"><span class="pr__dot"></span><code>refactor: dependency graph model</code><em>✓ Approved</em></div>
+              <div class="pr pr--count"><b>500+</b><span>pull requests reviewed</span></div>
+            </div>
+          </article><article class="why-card" data-panel="3" role="tabpanel" style="--c:var(--green)">
+            <div class="why-card__top">
+              <span class="why-card__num">04</span>
+              <span class="why-card__icon">🏆</span>
+            </div>
+            <h3>Proven Performance</h3>
+            <p>Consistent results across hackathons, academics and research: <b>Top 2% among 150 teams</b> at RVITM Hackathon, a <b>9.18 BCA CGPA</b> and <b>3 research publications</b>.</p>
+            <div class="why-vis why-vis--medals" aria-hidden="true">
+              <div class="medal" style="--mc:var(--yellow)"><strong>Top 2%</strong><span>RVITM Hackathon<br>150 teams</span></div>
+              <div class="medal" style="--mc:var(--violet)"><strong>9.18</strong><span>BCA CGPA<br>out of 10</span></div>
+              <div class="medal" style="--mc:var(--blue)"><strong>3</strong><span>Publications<br>Springer · IEEE</span></div>
+            </div>
+          </article></div>
+          </div>
+
+        <p class="socials__label mono" data-reveal>Let's talk: reach me directly</p>
+
+        <div class="socials" data-reveal>
+          <a href="https://www.linkedin.com/in/spandananrao/" target="_blank" rel="noopener" class="social magnetic" data-cursor="Connect" style="--c:#0a66c2">
+            <span class="social__icon"><img src="assets/icons/linkedin-original.svg" alt="" /></span>
+            <span class="social__text"><b>LinkedIn</b><small>in/spandananrao</small></span><i>↗</i>
+          </a>
+          <a href="https://github.com/123spandu" target="_blank" rel="noopener" class="social magnetic" data-cursor="Follow" style="--c:#a78bfa">
+            <span class="social__icon"><img src="assets/icons/github-original.svg" alt="" /></span>
+            <span class="social__text"><b>GitHub</b><small>@123spandu</small></span><i>↗</i>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=spandana.nrao@gmail.com&amp;su=Opportunity%20for%20Spandana%20N&amp;body=Hi%20Spandana%2C%0A%0A" target="_blank" rel="noopener" class="social magnetic" data-cursor="Write" style="--c:#ea4335">
+            <span class="social__icon"><img src="assets/icons/gmail.svg" alt="" /></span>
+            <span class="social__text"><b>Gmail</b><small>spandana.nrao@gmail.com</small></span><i>↗</i>
+          </a>
+          <button class="social magnetic" data-certs="resume" data-cursor="View" style="--c:#fb923c">
+            <span class="social__icon social__icon--doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span class="social__text"><b>Résumé</b><small>View on this page</small></span><i>↗</i>
+          </button>
+        </div>
+      </div>
+      <footer class="footer container">
+        <span>© <span id="year"></span> Spandana N</span>
+        <span class="mono muted">Built with Three.js · GSAP · Lenis</span>
+        <a href="#top" data-cursor="Top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+
+  <!-- ============ CERTIFICATE VIEWER ============ -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle" aria-hidden="true">
+    <div class="cert-modal__backdrop" data-close></div>
+    <div class="cert-modal__panel">
+      <header class="cert-modal__head">
+        <div>
+          <p class="mono cert-modal__kicker" id="certKicker"></p>
+          <h3 id="certTitle"></h3>
+        </div>
+        <button class="cert-modal__close" data-close aria-label="Close certificate viewer">✕</button>
+      </header>
+      <nav class="cert-modal__index" id="certIndex" aria-label="Documents"></nav>
+      <div class="cert-modal__body" id="certBody" data-lenis-prevent tabindex="0"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied ✓</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
+</body>
+</html>

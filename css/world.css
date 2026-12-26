@@ -1,0 +1,125 @@
+/* =========================================================
+   Living background ("world") + per-section atmosphere
+   One fixed layer behind the whole page:
+   - aurora: soft colour fields that drift and change colour per section
+   - grid:   a faint engineering grid that scrolls with parallax
+   - spot:   the grid lights up around the cursor
+   - nodes:  a few pulsing data nodes on the grid
+   ========================================================= */
+@property --w1 { syntax: "<color>"; inherits: true; initial-value: #a78bfa; }
+@property --w2 { syntax: "<color>"; inherits: true; initial-value: #f472b6; }
+@property --w3 { syntax: "<color>"; inherits: true; initial-value: #22d3ee; }
+
+html { background: var(--bg); }
+body { background: transparent; }
+
+.world {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  --w1: #a78bfa; --w2: #f472b6; --w3: #22d3ee; --gy: 0px; --mx: 50vw; --my: 40vh;
+  transition: --w1 1.4s ease, --w2 1.4s ease, --w3 1.4s ease;
+  background: radial-gradient(120% 90% at 50% 0%, #0d0b24 0%, var(--bg) 60%);
+}
+
+/* aurora fields */
+.world__aurora { position: absolute; inset: -25%; }
+.world__aurora i { position: absolute; border-radius: 50%; mix-blend-mode: screen; will-change: transform; }
+.world__aurora i:nth-child(1) {
+  width: 60vmax; height: 50vmax; left: -5%; top: 5%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--w1) 30%, transparent), transparent);
+  animation: wDrift1 26s ease-in-out infinite alternate;
+}
+.world__aurora i:nth-child(2) {
+  width: 55vmax; height: 45vmax; right: -5%; top: 25%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--w2) 24%, transparent), transparent);
+  animation: wDrift2 32s ease-in-out infinite alternate;
+}
+.world__aurora i:nth-child(3) {
+  width: 65vmax; height: 40vmax; left: 25%; bottom: -5%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--w3) 20%, transparent), transparent);
+  animation: wDrift3 38s ease-in-out infinite alternate;
+}
+@keyframes wDrift1 { to { transform: translate(18vw, 12vh) scale(1.15) rotate(20deg); } }
+@keyframes wDrift2 { to { transform: translate(-20vw, -10vh) scale(0.9) rotate(-25deg); } }
+@keyframes wDrift3 { to { transform: translate(-12vw, -14vh) scale(1.2); } }
+
+/* engineering grid with parallax + edge fade */
+.world__grid, .world__spot {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: 0 var(--gy);
+}
+.world__grid { -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%); }
+/* cursor spotlight: brighter, tinted grid revealed around the pointer */
+.world__spot {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--w1) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--w1) 35%, transparent) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 75%);
+  opacity: 0.4;
+}
+
+/* pulsing nodes sitting on grid intersections */
+.world__nodes { position: absolute; inset: 0; transform: translateY(calc(var(--gy) * 1)); }
+.world__nodes i {
+  position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: var(--w2); box-shadow: 0 0 12px 2px var(--w2); opacity: 0;
+  animation: wNode 6s ease-in-out infinite;
+}
+.world__nodes i:nth-child(3n) { background: var(--w3); box-shadow: 0 0 12px 2px var(--w3); }
+.world__nodes i:nth-child(3n + 1) { background: var(--w1); box-shadow: 0 0 12px 2px var(--w1); }
+@keyframes wNode { 0%, 100% { opacity: 0; transform: scale(0.4); } 40%, 60% { opacity: 0.9; transform: scale(1); } }
+
+/* vignette keeps text crisp */
+.world::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(5, 4, 16, 0.7)); }
+
+/* ---------- per-section atmosphere ---------- */
+.section, .projects, .contact { isolation: isolate; }
+.section > .container, .projects > .container, .contact > .container { position: relative; z-index: 1; }
+
+/* glowing seam at the top of each section, with a travelling light */
+.seam {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1200px, 100% - 48px); height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sec, var(--violet)) 55%, transparent) 50%, transparent);
+}
+.seam::after {
+  content: ""; position: absolute; top: -1px; left: 0; width: 140px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--sec, var(--violet)), #fff, var(--sec, var(--violet)), transparent);
+  filter: drop-shadow(0 0 8px var(--sec, var(--violet)));
+  animation: seamRun 7s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes seamRun { 0% { transform: translateX(-160px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(calc(min(1200px, 100vw - 48px) + 20px)); opacity: 0; } }
+
+/* giant outlined section number watermark */
+.sec-num {
+  position: absolute; z-index: 0; top: clamp(30px, 5vw, 70px); right: max(24px, calc(50% - 640px)); pointer-events: none; user-select: none;
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(7rem, 17vw, 15rem); line-height: 1; letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--sec, var(--violet)) 30%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sec, var(--violet)) 16%, transparent), transparent 75%);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* soft corner glow per section, alternating sides */
+.sec-glow {
+  position: absolute; z-index: 0; top: 0; width: 55vw; height: 70%; max-width: 760px; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sec, var(--violet)) 14%, transparent), transparent);
+}
+.sec-glow--l { left: -12vw; }
+.sec-glow--r { right: -12vw; }
+
+@media (max-width: 760px) {
+  .world__spot, .world__nodes { display: none; }
+  .world__grid { background-size: 48px 48px; }
+  .sec-num { font-size: 6rem; top: 24px; opacity: 0.8; }
+}
+@media (hover: none) { .world__spot { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .world__aurora i, .world__nodes i, .seam::after { animation: none; }
+  .world__nodes i { opacity: 0.5; }
+}
+
+/* projects header is dense (filters + counter); its eyebrow already shows 05 */
+#projects .sec-num { display: none; }
