@@ -1091,3 +1091,17 @@ p.pj__pane { font-size: 0.93rem; color: var(--muted); line-height: 1.55; }
 /* projects: intro under the title so the big section number has the top-right corner */
 .projects__head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
 .projects__lede { max-width: 620px; }
+
+/* sound toggle in the nav */
+.snd { position: relative; width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; margin-right: 8px; color: var(--text); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.snd:hover { border-color: var(--violet); background: rgba(167, 139, 250, 0.14); }
+.snd svg { width: 18px; height: 18px; grid-area: 1 / 1; }
+.snd__off { display: none; }
+.snd.is-off { color: var(--dim); }
+.snd.is-off .snd__on, .snd.is-off .snd__bars { display: none; }
+.snd.is-off .snd__off { display: block; }
+.snd__bars { position: absolute; right: -2px; bottom: -2px; display: flex; align-items: flex-end; gap: 1.5px; height: 12px; padding: 2px 3px; border-radius: 6px; background: #0f0d24; border: 1px solid var(--line-2); }
+.snd__bars i { width: 2px; background: var(--green); border-radius: 1px; animation: sndBar 0.9s ease-in-out infinite; }
+.snd__bars i:nth-child(2) { animation-delay: -0.3s; } .snd__bars i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes sndBar { 0%, 100% { height: 3px; } 50% { height: 8px; } }
+@media (prefers-reduced-motion: reduce) { .snd__bars i { animation: none; height: 6px; } }

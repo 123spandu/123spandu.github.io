@@ -1290,4 +1290,69 @@
   });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
+  /* ---------- UI sounds: synthesised with Web Audio (no files), toggle in the nav ---------- */
+  (() => {
+    const btn = $("#soundToggle");
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!btn || !AC) { if (btn) btn.hidden = true; return; }
+    let on = localStorage.getItem("sound") !== "off";
+    let ctx = null, master = null, lastHover = 0;
+    const init = () => {
+      if (ctx) return ctx.state === "suspended" ? ctx.resume() : null;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
+    };
+    const tone = (freq, dur, { type = "sine", vol = 0.08, to = null, delay = 0 } = {}) => {
+      if (!on || !ctx || ctx.state !== "running") return;
+      const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+    };
+    const whoosh = () => {
+      if (!on || !ctx || ctx.state !== "running") return;
+      const t = ctx.currentTime, len = 0.32, buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = buf; f.type = "bandpass"; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2600, t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.06); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      src.connect(f); f.connect(g); g.connect(master); src.start(t);
+    };
+    const SFX = {
+      hover: () => { const n = performance.now(); if (n - lastHover < 70) return; lastHover = n; tone(1900, 0.045, { vol: 0.025 }); },
+      click: () => tone(620, 0.09, { type: "triangle", vol: 0.07, to: 320 }),
+      chime: () => { tone(880, 0.22, { vol: 0.05 }); tone(1320, 0.3, { vol: 0.04, delay: 0.07 }); },
+      whoosh,
+    };
+    const render = () => {
+      btn.classList.toggle("is-off", !on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+    };
+    render();
+    // audio can only start after a user gesture
+    ["pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, init, { passive: true }));
+    btn.addEventListener("click", () => {
+      init(); on = !on; localStorage.setItem("sound", on ? "on" : "off"); render();
+      if (on) setTimeout(SFX.chime, 30);
+    });
+    const SEL = "a, button, .vtile, .pslide:not(.is-active), [role=tab]";
+    const isFilter = (el) => el.closest(".pfilter, .vfilter, .stk__lv, .wins__more");
+    const isSlide = (el) => el.closest("#pprev, #pnext, .pdots button, .pslide:not(.is-active)");
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const el = e.target.closest(SEL);
+      if (el && !el.contains(e.relatedTarget)) SFX.hover();
+    });
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest(SEL);
+      if (!el || el === btn || btn.contains(el)) return;
+      if (isSlide(el)) SFX.whoosh(); else if (isFilter(el)) SFX.chime(); else SFX.click();
+    });
+    // arrow keys / drag on the project carousel
+    document.addEventListener("keydown", (e) => { if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && document.activeElement?.closest?.("#projects, body")) {
+      const r = $("#pstage")?.getBoundingClientRect(); if (r && r.top < innerHeight && r.bottom > 0) SFX.whoosh(); } });
+  })();
 })();
