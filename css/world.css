@@ -122,4 +122,4 @@ body { background: transparent; }
 }
 
 /* projects header is dense (filters + counter); its eyebrow already shows 05 */
-#projects .sec-num, #contact .sec-num { display: none; }
+#contact .sec-num { display: none; }

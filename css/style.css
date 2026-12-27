@@ -1087,3 +1087,7 @@ p.pj__pane { font-size: 0.93rem; color: var(--muted); line-height: 1.55; }
 .cx__link i { font-style: normal; color: var(--dim); transition: color 0.3s, transform 0.3s; }
 .cx__link:hover i { color: var(--c); transform: translate(2px, -2px); }
 @media (max-width: 960px) { .cx { grid-template-columns: 1fr; } }
+
+/* projects: intro under the title so the big section number has the top-right corner */
+.projects__head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; }
+.projects__lede { max-width: 620px; }
