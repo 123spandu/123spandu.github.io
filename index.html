@@ -12,15 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612270822" />
-  <link rel="stylesheet" href="css/hero.css?v=202612270822" />
-  <link rel="stylesheet" href="css/why.css?v=202612270822" />
-  <link rel="stylesheet" href="css/certs.css?v=202612270822" />
-  <link rel="stylesheet" href="css/world.css?v=202612270822" />
-  <link rel="stylesheet" href="css/research.css?v=202612270822" />
-  <link rel="stylesheet" href="css/experience.css?v=202612270822" />
-  <link rel="stylesheet" href="css/about.css?v=202612270822" />
-  <link rel="stylesheet" href="css/skills.css?v=202612270822" />
+  <link rel="stylesheet" href="css/style.css?v=202612270825" />
+  <link rel="stylesheet" href="css/hero.css?v=202612270825" />
+  <link rel="stylesheet" href="css/why.css?v=202612270825" />
+  <link rel="stylesheet" href="css/certs.css?v=202612270825" />
+  <link rel="stylesheet" href="css/world.css?v=202612270825" />
+  <link rel="stylesheet" href="css/research.css?v=202612270825" />
+  <link rel="stylesheet" href="css/experience.css?v=202612270825" />
+  <link rel="stylesheet" href="css/about.css?v=202612270825" />
+  <link rel="stylesheet" href="css/skills.css?v=202612270825" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
@@ -918,29 +918,6 @@
           </div>
         </div>
 
-        <p class="rgroup mono" data-reveal><span class="rgroup--wip">Work in progress</span> research I'm developing</p>
-        <div class="wip" data-reveal>
-          <article class="wip__card" style="--c:var(--cyan)">
-            <div class="wip__head"><span class="wip__status mono"><i></i>Research proposal · Nov 2025</span><span class="wip__pos mono">Lead author</span></div>
-            <h3>Hybrid metaheuristic, energy-aware framework for underwater swarm drone coordination</h3>
-            <dl class="wip__pmf">
-              <div><dt>Problem</dt><dd>Prior work treats swarm task scheduling and path planning as separate problems, and rarely builds energy limits into every decision. This target mission is mine detection and a 7 kg payload delivery at around 60 m depth.</dd></div>
-              <div><dt>Method</dt><dd>Model scheduling and path planning as one joint optimisation. <b>ACO</b> explores discrete task allocation and routes, <b>PSO</b> refines them into energy-efficient, collision-free paths, and battery levels constrain both.</dd></div>
-              <div><dt>Experiments</dt><dd>Planned ROS + Gazebo simulation with currents, obstacles and limited communication, comparing hybrid ACO-PSO against standalone ACO, standalone PSO and heuristic baselines.</dd></div>
-            </dl>
-            <ul class="wip__metrics mono"><li>task completion time</li><li>energy efficiency</li><li>area coverage</li><li>robustness</li></ul>
-          </article>
-          <article class="wip__card" style="--c:var(--orange)">
-            <div class="wip__head"><span class="wip__status mono"><i></i>Ongoing experiments · 2026</span><span class="wip__pos mono">Lead author</span></div>
-            <h3>Synthetic data augmentation for sea mine detection with YOLOv5</h3>
-            <dl class="wip__pmf">
-              <div><dt>Problem</dt><dd>Labelled images of sea mines are scarce, which limits how well object detectors generalise to real aerial and underwater scenes.</dd></div>
-              <div><dt>Method</dt><dd>A synthetic image generator expands the training set. A custom split, label analysis and correlogram check class balance and box distribution before training YOLOv5.</dd></div>
-              <div><dt>Experiments</dt><dd>Compare detectors trained on real images only against real + synthetic mixes, evaluated on held-out real imagery.</dd></div>
-            </dl>
-            <ul class="wip__metrics mono"><li>precision / recall</li><li>mAP@0.5</li><li>false positives</li><li>synthetic ratio</li></ul>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -986,36 +963,6 @@
           </article>
         </div>
 
-        <div class="ach__trio">
-          <article class="ach__box" data-reveal style="--c:var(--green)">
-            <p class="ach__cat mono"><span>02</span>Technical platforms</p>
-            <div class="ach__hero"><img src="assets/icons/cred-sql.svg" alt="" /><div><strong>5★ SQL</strong><span>HackerRank</span></div></div>
-            <ul class="ach__list">
-              <li><b>SQL (Basic) Skill Certification</b><span>Proctored, timed HackerRank test · Sep 2025</span></li>
-            </ul>
-          </article>
-          <article class="ach__box" data-reveal style="--c:var(--violet)">
-            <p class="ach__cat mono"><span>03</span>Research</p>
-            <div class="ach__hero"><span class="ach__big">3</span><div><strong>Peer-reviewed papers</strong><span>2 conferences · 1 journal</span></div></div>
-            <ul class="ach__list">
-              <li><b>IEEE ICEI 2024</b><span>1st author · workforce cost-benefit ML study</span></li>
-              <li><b>Springer LNNS 2025</b><span>2nd author · swarm intelligence vs DDoS</span></li>
-              <li><b>JOIREM 2026</b><span>3rd author · transfer learning for weather scenes</span></li>
-              <li><b>1st Prize, Paper Presentation</b><span>National-level competition</span></li>
-            </ul>
-            <a class="ach__more mono" href="#research">See the papers ↗</a>
-          </article>
-          <article class="ach__box" data-reveal style="--c:var(--blue)">
-            <p class="ach__cat mono"><span>04</span>Certifications</p>
-            <div class="ach__hero"><img src="assets/icons/azure-original.svg" alt="" /><div><strong>Fundamentals of ML</strong><span>Microsoft Learn</span></div></div>
-            <ul class="ach__list">
-              <li><b>Python Essentials 1</b><span>Cisco Networking Academy · Mar 2024</span></li>
-              <li><b>AWS Fundamentals with 2 Projects</b><span>Udemy course · Jun 2026</span></li>
-              <li><b>Data Analytics Essentials</b><span>Cisco Networking Academy · Oct 2024</span></li>
-            </ul>
-            <a class="ach__more mono" href="#certifications">All 17, grouped by type ↗</a>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -1025,7 +972,6 @@
         <h2 class="section__title split-words">Certifications, <span class="grad">by what they are.</span></h2>
         <div class="vault" data-reveal>
           <div class="vault__head">
-            <p class="vault__sub"><b>17 credentials, grouped by type</b>: skill certifications, vendor certificates, course completions and platform achievements, with the most relevant first. Each shows its issuer, date and a verification link where one exists. <span class="hide-sm">Hover a credential to see the certificate and what I took away from it.</span><span class="show-sm">Tap a credential to preview it.</span></p>
             <div class="vault__filters" id="credFilters" role="toolbar" aria-label="Filter credentials"></div>
           </div>
           <div class="vault__body">
@@ -1214,7 +1160,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=202612270822"></script>
-  <script type="module" src="js/hero3d.js?v=202612270822"></script>
+  <script src="js/main.js?v=202612270825"></script>
+  <script type="module" src="js/hero3d.js?v=202612270825"></script>
 </body>
 </html>

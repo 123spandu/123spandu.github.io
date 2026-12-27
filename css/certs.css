@@ -148,3 +148,11 @@
 }
 .vtile__num { position: absolute; top: 6px; right: 10px; font-family: var(--f-mono); font-size: 0.62rem; color: var(--dim); }
 .vtile.is-active .vtile__num { color: var(--c); }
+
+/* intro text removed: give the credential list more room so titles and meta fit */
+.vault__head { margin-bottom: 4px; }
+@media (min-width: 1081px) {
+  .vault__body { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; }
+  .vview { position: sticky; top: 96px; }
+  .vtile__txt em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
