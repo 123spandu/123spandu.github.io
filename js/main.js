@@ -968,6 +968,20 @@
     render();
   })();
 
+  /* ---------- About: engineering workflow steps through itself; hover takes over ---------- */
+  (() => {
+    const steps = $$("#mindFlow li");
+    if (!steps.length) return;
+    let i = 0, timer = null;
+    const show = (n) => { i = n; steps.forEach((s, k) => { s.classList.toggle("is-on", k === n); s.classList.toggle("is-done", k < n); }); };
+    const play = () => { stop(); if (!reduceMotion) timer = setInterval(() => show((i + 1) % steps.length), 2600); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    steps.forEach((s, k) => { s.addEventListener("mouseenter", () => { stop(); show(k); }); s.addEventListener("click", () => { stop(); show(k); }); });
+    $("#mindFlow").addEventListener("mouseleave", play);
+    const io = new IntersectionObserver((en) => (en[0].isIntersecting ? play() : stop()), { threshold: 0.3 });
+    io.observe($("#mindFlow"));
+  })();
+
   /* ---------- About: interactive interview ---------- */
   (() => {
     const body = $("#chatBody"), qs = $("#chatQs");

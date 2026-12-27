@@ -145,3 +145,74 @@
   .eid__flow::before { left: 16px; }
   .snap__rows > div { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* =========================================================
+   About v3: engineering mindset (principles + workflow + motto)
+   ========================================================= */
+.mind__lead { max-width: 760px; margin: -6px 0 30px; font-size: 1.08rem; line-height: 1.7; color: var(--muted); }
+.mind__lead b { display: block; font-family: var(--f-display); font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.3; color: var(--text); letter-spacing: -0.015em; margin-bottom: 6px; }
+.mind { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: clamp(18px, 2.4vw, 28px); align-items: stretch; }
+.mind__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.mcard { position: relative; padding: 22px 22px 24px; border-radius: 24px; overflow: hidden; isolation: isolate; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 10%, rgba(255, 255, 255, 0.02)), rgba(255, 255, 255, 0.015) 60%); border: 1px solid color-mix(in srgb, var(--c) 24%, var(--line)); transition: transform 0.45s var(--ease), border-color 0.45s, box-shadow 0.45s; }
+.mcard::before { content: ""; position: absolute; inset: -40% -40% auto auto; width: 220px; height: 220px; border-radius: 50%; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%); opacity: 0.5; transition: opacity 0.45s, transform 0.6s var(--ease); }
+.mcard:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--c) 60%, transparent); }
+.mcard:hover::before { opacity: 1; transform: scale(1.25); }
+.mcard__no { position: absolute; top: 14px; right: 18px; font-family: var(--f-display); font-size: 3.2rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 55%, transparent); opacity: 0.8; }
+.mcard h3 { font-family: var(--f-display); font-size: 1.22rem; margin: 14px 0 8px; letter-spacing: -0.015em; }
+.mcard p { font-size: 0.93rem; line-height: 1.6; color: var(--muted); }
+
+.mcard__viz { width: 120px; height: 80px; display: block; }
+.mcard__viz path, .mcard__viz rect, .mcard__viz circle { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mcard__viz--root circle { fill: #120f2c; }
+.mcard__viz--root circle.hot { fill: var(--c); }
+.mcard__viz--root .scan { fill: none; stroke-width: 1.2; transform-origin: 44px 68px; animation: mScan 2.4s ease-out infinite; }
+@keyframes mScan { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.mcard__viz--root path.draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: mDraw 3.6s var(--ease) infinite; }
+@keyframes mDraw { 0% { stroke-dashoffset: 160; } 45%, 100% { stroke-dashoffset: 0; } }
+.mcard__viz--loop rect { fill: color-mix(in srgb, var(--c) 12%, #120f2c); }
+.mcard__viz--loop .ret { stroke-dasharray: 4 5; opacity: 0.7; }
+.mcard__viz--loop .pkt { fill: #fff; stroke: none; filter: drop-shadow(0 0 4px var(--c)); }
+.mcard__viz--scale .b { fill: color-mix(in srgb, var(--c) 18%, transparent); transform-box: fill-box; transform-origin: bottom; animation: mGrow 3.2s var(--ease) infinite; }
+.mcard__viz--scale .b2 { animation-delay: 0.15s; } .mcard__viz--scale .b3 { animation-delay: 0.3s; } .mcard__viz--scale .b4 { animation-delay: 0.45s; fill: var(--c); }
+@keyframes mGrow { 0% { transform: scaleY(0.15); } 40%, 100% { transform: scaleY(1); } }
+.mcard__viz--impact .grid { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+.mcard__viz--impact .line { stroke-width: 2.2; stroke-dasharray: 140; stroke-dashoffset: 140; animation: mDraw 3.4s var(--ease) infinite; filter: drop-shadow(0 0 4px var(--c)); }
+.mcard__viz--impact circle { fill: var(--c); stroke: none; animation: mPing 3.4s infinite; }
+@keyframes mPing { 0%, 40% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+.flow { position: relative; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgba(22, 18, 52, 0.92), rgba(12, 10, 30, 0.95)); border: 1px solid var(--line-2); box-shadow: 0 30px 70px -30px rgba(139, 92, 246, 0.5); }
+.flow::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--violet), var(--cyan), var(--orange), var(--green)); }
+.flow__head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); }
+.flow__lights { display: inline-flex; gap: 6px; }
+.flow__lights i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.flow__lights i:nth-child(2) { background: #febc2e; } .flow__lights i:nth-child(3) { background: #28c840; }
+.flow__live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #bbf7d0; font-size: 0.7rem; }
+.flow__title { padding: 18px 20px 4px; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
+.flow__steps { list-style: none; position: relative; display: grid; gap: 4px; padding: 10px 16px 14px; flex: 1; }
+.flow__steps::before { content: ""; position: absolute; left: 33px; top: 26px; bottom: 34px; width: 2px; background: rgba(255, 255, 255, 0.08); }
+.flow__steps li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 10px 8px; border-radius: 14px; cursor: default; transition: background 0.4s; }
+.flow__dot { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: var(--dim); background: #120f2c; border: 1.5px solid var(--line-2); transition: all 0.4s var(--ease); }
+.flow__steps b { display: block; font-size: 0.95rem; color: var(--muted); transition: color 0.4s; }
+.flow__steps li div > span { display: block; font-size: 0.82rem; line-height: 1.5; color: var(--dim); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s var(--ease), opacity 0.4s, margin 0.4s; }
+.flow__steps li.is-on { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.flow__steps li.is-on .flow__dot { color: #0f0d24; background: var(--c); border-color: var(--c); box-shadow: 0 0 22px -2px var(--c); transform: scale(1.06); }
+.flow__steps li.is-on b { color: var(--text); }
+.flow__steps li.is-on div > span { max-height: 80px; opacity: 1; margin-top: 4px; color: var(--muted); }
+.flow__steps li.is-done .flow__dot { color: var(--c); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
+.flow__out { margin: 0 16px 16px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, rgba(74, 222, 128, 0.1), rgba(167, 139, 250, 0.08)); border: 1px solid rgba(74, 222, 128, 0.3); }
+.flow__out p { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--green); margin-bottom: 4px; }
+.flow__out strong { font-family: var(--f-display); font-size: 1rem; line-height: 1.35; }
+
+.motto { position: relative; margin-top: 26px; padding: 26px clamp(20px, 3vw, 36px); border-radius: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 30px; overflow: hidden; border: 1px solid transparent; background: linear-gradient(#0f0d24, #0f0d24) padding-box, conic-gradient(from var(--ang, 0deg), var(--violet), var(--pink), var(--orange), var(--cyan), var(--violet)) border-box; animation: spinBorder 10s linear infinite; }
+.motto__k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--dim); }
+.motto p { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--f-display); font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; }
+.motto em { font-style: normal; background: linear-gradient(90deg, var(--violet), var(--pink), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@media (max-width: 1080px) { .mind { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .mind__grid { grid-template-columns: 1fr; }
+  .mcard__no { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mcard__viz * { animation: none !important; stroke-dashoffset: 0 !important; } }
+.mcard__viz .ghost { opacity: 0.22; stroke-dasharray: none !important; animation: none !important; filter: none !important; }
