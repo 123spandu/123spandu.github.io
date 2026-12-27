@@ -128,3 +128,7 @@
 .hs-icons img { width: 18px; height: 18px; margin-right: -4px; padding: 1px; border-radius: 50%; background: #1a1636; box-shadow: 0 0 0 1.5px #1a1636; }
 .hs-icons img.hs-light { background: #fff; }
 .hero__mern { gap: 12px !important; }
+
+/* new square-ish portrait: show the full head and shoulders */
+.hero__frame { aspect-ratio: 1008 / 968; }
+.hero__frame img { object-position: center top; }
