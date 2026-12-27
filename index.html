@@ -408,24 +408,9 @@
           </div>
         </div>
 
-        <!-- A. sanitized architecture -->
-        <div class="xarch" data-reveal>
-          <div class="xblock__head"><span class="xblock__tag mono">A</span><h3>Architecture</h3><em class="mono">sanitized · conceptual view</em></div>
-          <ol class="xarch__flow">
-            <li style="--c:var(--violet)"><span class="xarch__n mono">01</span><span class="xarch__ic">🗂️</span><b>Repository discovery</b><small>Find the code behind each workload</small></li>
-            <li style="--c:#818cf8"><span class="xarch__n mono">02</span><span class="xarch__ic xarch__ic--txt mono">{ }</span><b>Code analysis</b><small>Static analysis of jobs &amp; functions</small></li>
-            <li style="--c:var(--cyan)"><span class="xarch__n mono">03</span><span class="xarch__ic">🔗</span><b>Dependency extraction</b><small>Source → target relationships</small></li>
-            <li style="--c:#2dd4bf"><span class="xarch__n mono">04</span><span class="xarch__ic">🧩</span><b>Lineage SDK</b><small>Emit lineage from pipelines</small></li>
-            <li style="--c:var(--green)"><span class="xarch__n mono">05</span><span class="xarch__ic">⚙️</span><b>Metadata processing</b><small>Normalise &amp; enrich events</small></li>
-            <li style="--c:var(--orange)"><span class="xarch__n mono">06</span><span class="xarch__ic"><img src="assets/icons/neo4j-original.svg" alt="" /></span><b>Neo4j graph</b><small>Nodes, edges, traversal</small></li>
-            <li style="--c:var(--pink)"><span class="xarch__n mono">07</span><span class="xarch__ic">📡</span><b>Operational intelligence</b><small>Root cause &amp; impact analysis</small></li>
-          </ol>
-          <div class="xarch__ai mono"><span>✨ Amazon Bedrock</span> recommends SDK integration code at stage 04</div>
-        </div>
-
-        <!-- B. metrics with definitions -->
+        <!-- A. metrics with definitions -->
         <div class="xmet" data-reveal>
-          <div class="xblock__head"><span class="xblock__tag mono">B</span><h3>Engineering metrics</h3><em class="mono">what each number means</em></div>
+          <div class="xblock__head"><span class="xblock__tag mono">A</span><h3>Engineering metrics</h3><em class="mono">what each number means</em></div>
           <div class="xmet__grid">
             <div style="--c:var(--orange)"><strong><span data-count="10000">0</span>+</strong><b>AWS Glue jobs</b><p>Jobs within the platform's lineage discovery scope.</p></div>
             <div style="--c:var(--yellow)"><strong><span data-count="8000">0</span>+</strong><b>Lambda functions</b><p>Functions within the platform's lineage discovery scope.</p></div>
@@ -439,9 +424,9 @@
           </div>
         </div>
 
-        <!-- C. engineering challenge -->
+        <!-- B. engineering challenge -->
         <div class="xchal" data-reveal>
-          <div class="xblock__head"><span class="xblock__tag mono">C</span><h3>Engineering challenge</h3></div>
+          <div class="xblock__head"><span class="xblock__tag mono">B</span><h3>Engineering challenge</h3></div>
           <div class="xchal__grid">
             <div style="--c:#f87171"><p class="mono">Challenge</p><span>Understanding dependencies across distributed repositories and cloud workloads.</span></div>
             <div style="--c:var(--violet)"><p class="mono">Approach</p><span>Multi-level lineage (job, column, data product), SDK instrumentation plus automatic capture, graph modelling and an AI agent that onboards pipelines without touching business logic.</span></div>
