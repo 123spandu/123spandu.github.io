@@ -12,15 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612270814" />
-  <link rel="stylesheet" href="css/hero.css?v=202612270814" />
-  <link rel="stylesheet" href="css/why.css?v=202612270814" />
-  <link rel="stylesheet" href="css/certs.css?v=202612270814" />
-  <link rel="stylesheet" href="css/world.css?v=202612270814" />
-  <link rel="stylesheet" href="css/research.css?v=202612270814" />
-  <link rel="stylesheet" href="css/experience.css?v=202612270814" />
-  <link rel="stylesheet" href="css/about.css?v=202612270814" />
-  <link rel="stylesheet" href="css/skills.css?v=202612270814" />
+  <link rel="stylesheet" href="css/style.css?v=202612270820" />
+  <link rel="stylesheet" href="css/hero.css?v=202612270820" />
+  <link rel="stylesheet" href="css/why.css?v=202612270820" />
+  <link rel="stylesheet" href="css/certs.css?v=202612270820" />
+  <link rel="stylesheet" href="css/world.css?v=202612270820" />
+  <link rel="stylesheet" href="css/research.css?v=202612270820" />
+  <link rel="stylesheet" href="css/experience.css?v=202612270820" />
+  <link rel="stylesheet" href="css/about.css?v=202612270820" />
+  <link rel="stylesheet" href="css/skills.css?v=202612270820" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
@@ -411,27 +411,39 @@
         <!-- A. metrics with definitions -->
         <div class="xmet" data-reveal>
           <div class="xblock__head"><span class="xblock__tag mono">A</span><h3>Engineering metrics</h3><em class="mono">what each number means</em></div>
-          <div class="xmet__grid">
-            <div style="--c:var(--orange)"><strong><span data-count="10000">0</span>+</strong><b>AWS Glue jobs</b><p>Jobs within the platform's lineage discovery scope.</p></div>
-            <div style="--c:var(--yellow)"><strong><span data-count="8000">0</span>+</strong><b>Lambda functions</b><p>Functions within the platform's lineage discovery scope.</p></div>
-            <div style="--c:var(--cyan)"><strong><span data-count="50">0</span>+</strong><b>AWS services</b><p>Service types the lineage model is designed to cover.</p></div>
-            <div style="--c:var(--violet)"><strong><span data-count="500">0</span>+</strong><b>Pull requests</b><p>PRs I personally reviewed and approved.</p></div>
-          </div>
-          <div class="xmet__grid xmet__grid--3">
-            <div style="--c:var(--green)"><strong><span data-count="100">0</span>%</strong><b>Lineage correctness</b><p>Extracted lineage matched the actual dependencies on every pipeline tested.</p></div>
-            <div style="--c:var(--pink)"><strong>~90%</strong><b>Faster lineage visibility</b><p>Time to see a pipeline's dependencies, compared with tracing them manually.</p></div>
-            <div style="--c:#2dd4bf"><strong>~90%</strong><b>Assessed pipelines covered</b><p>Pipelines with lineage visibility, out of those assessed with operations teams.</p></div>
+          <div class="xm" id="xMetrics">
+            <div class="xm__scope">
+              <p class="xm__k mono">// scope</p>
+              <div class="xm__total"><strong><span data-count="18000">0</span>+</strong><span>AWS workloads in the platform's lineage discovery scope</span></div>
+              <div class="xm__bar" aria-hidden="true"><i style="--w:55.6%;--c:var(--orange)"></i><i style="--w:44.4%;--c:var(--yellow)"></i></div>
+              <div class="xm__split">
+                <div style="--c:var(--orange)"><b><span data-count="10000">0</span>+</b><span>AWS Glue jobs</span></div>
+                <div style="--c:var(--yellow)"><b><span data-count="8000">0</span>+</b><span>Lambda functions</span></div>
+              </div>
+              <div class="xm__duo">
+                <div style="--c:var(--cyan)"><strong><span data-count="50">0</span>+</strong><p><b>AWS services</b>Service types the lineage model is designed to cover.</p></div>
+                <div style="--c:var(--violet)"><strong><span data-count="500">0</span>+</strong><p><b>Pull requests</b>PRs I personally reviewed and approved.</p></div>
+              </div>
+            </div>
+            <div class="xm__val">
+              <p class="xm__k mono">// validation outcomes</p>
+              <div class="xm__rings">
+                <div class="xring" style="--c:var(--green);--p:100"><div class="xring__dial"><strong>100%</strong></div><b>Lineage correctness</b><span>Extracted lineage matched the actual dependencies on every pipeline tested.</span></div>
+                <div class="xring" style="--c:var(--pink);--p:90"><div class="xring__dial"><strong>~90%</strong></div><b>Faster visibility</b><span>Time to see a pipeline's dependencies, compared with manual tracing.</span></div>
+                <div class="xring" style="--c:#2dd4bf;--p:90"><div class="xring__dial"><strong>~90%</strong></div><b>Pipelines covered</b><span>Pipelines with lineage visibility, out of those assessed with operations teams.</span></div>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- B. engineering challenge -->
         <div class="xchal" data-reveal>
-          <div class="xblock__head"><span class="xblock__tag mono">B</span><h3>Engineering challenge</h3></div>
-          <div class="xchal__grid">
-            <div style="--c:#f87171"><p class="mono">Challenge</p><span>Understanding dependencies across distributed repositories and cloud workloads.</span></div>
-            <div style="--c:var(--violet)"><p class="mono">Approach</p><span>Multi-level lineage (job, column, data product), SDK instrumentation plus automatic capture, graph modelling and an AI agent that onboards pipelines without touching business logic.</span></div>
-            <div style="--c:var(--green)"><p class="mono">Outcome</p><span>100% lineage correctness on tested pipelines, ~90% faster visibility than manual tracing, and coverage across ~90% of assessed pipelines.</span></div>
-          </div>
+          <div class="xblock__head"><span class="xblock__tag mono">B</span><h3>Engineering challenge</h3><em class="mono">problem → approach → result</em></div>
+          <ol class="xflow">
+            <li style="--c:#f87171"><span class="xflow__node">⚠</span><p class="mono">01 · Challenge</p><h4>Hidden dependencies</h4><span>Understanding dependencies across distributed repositories and cloud workloads, where one change can silently break pipelines downstream.</span></li>
+            <li style="--c:var(--violet)"><span class="xflow__node">⚙</span><p class="mono">02 · Approach</p><h4>Lineage at every level</h4><span>Job, column and data product-level lineage from SDK instrumentation plus automatic capture, modelled as a graph, with an AI agent that onboards pipelines without touching business logic.</span></li>
+            <li style="--c:var(--green)"><span class="xflow__node">◎</span><p class="mono">03 · Outcome</p><h4>Measurable visibility</h4><span>100% lineage correctness on tested pipelines, ~90% faster visibility than manual tracing, and coverage across ~90% of assessed pipelines.</span></li>
+          </ol>
         </div>
 
         <p class="xconf mono" data-reveal>🔒 Described at a high level only. No Lilly source code, internal architecture, screenshots or proprietary data is shown.</p>
@@ -1211,7 +1223,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=202612270814"></script>
-  <script type="module" src="js/hero3d.js?v=202612270814"></script>
+  <script src="js/main.js?v=202612270820"></script>
+  <script type="module" src="js/hero3d.js?v=202612270820"></script>
 </body>
 </html>

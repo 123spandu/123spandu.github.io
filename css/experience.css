@@ -308,3 +308,66 @@
 .xcase__tech img[src*="aws.svg"], .xcase__tech img[src*="argocd"] { background: #fff; border-radius: 5px; padding: 2px; }
 .xmet__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
 @media (max-width: 760px) { .xmet__grid--3 { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Experience metrics v2 (workload bar + ring gauges) and challenge flow
+   ========================================================= */
+@property --pv { syntax: "<number>"; initial-value: 0; inherits: false; }
+.xm { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); }
+.xm__k { font-size: 0.76rem; color: var(--dim); margin-bottom: 14px; }
+.xm__scope { padding-right: clamp(0px, 2vw, 32px); border-right: 1px dashed var(--line-2); }
+.xm__total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.xm__total strong { font-family: var(--f-display); font-size: clamp(2.6rem, 4.6vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; background: linear-gradient(90deg, var(--orange), var(--yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xm__total > span { color: var(--muted); font-size: 0.92rem; max-width: 260px; }
+.xm__bar { display: flex; gap: 4px; height: 12px; margin: 16px 0 10px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.05); }
+.xm__bar i { width: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, transparent), var(--c)); box-shadow: 0 0 16px -2px var(--c); transition: width 1.4s var(--ease); }
+.xm.is-on .xm__bar i { width: var(--w); }
+.xm__bar i + i { transition-delay: 0.25s; }
+.xm__split { display: flex; gap: 28px; }
+.xm__split div { display: flex; align-items: baseline; gap: 8px; }
+.xm__split div::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--c); align-self: center; }
+.xm__split b { font-family: var(--f-display); font-size: 1.15rem; color: var(--c); }
+.xm__split div > span { font-size: 0.85rem; color: var(--muted); }
+.xm__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line); }
+.xm__duo > div { display: flex; gap: 12px; align-items: flex-start; }
+.xm__duo strong { font-family: var(--f-display); font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--c); letter-spacing: -0.03em; text-shadow: 0 0 24px color-mix(in srgb, var(--c) 50%, transparent); }
+.xm__duo p { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.xm__duo p b { display: block; font-size: 0.92rem; color: var(--text); margin-bottom: 2px; }
+.xm__rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.xring { display: grid; justify-items: center; text-align: center; gap: 6px; }
+.xring__dial { --pv: 0; position: relative; width: 112px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; background: conic-gradient(var(--c) calc(var(--pv) * 1%), rgba(255, 255, 255, 0.07) 0); transition: --pv 1.6s var(--ease); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c) 45%, transparent)); }
+.xring__dial::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #1c1840, #0f0d24); }
+.xm.is-on .xring__dial { --pv: var(--p); }
+.xring__dial strong { position: relative; font-family: var(--f-display); font-size: 1.45rem; font-weight: 800; color: var(--c); letter-spacing: -0.03em; }
+.xring b { font-size: 0.92rem; }
+.xring span { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+
+.xflow { list-style: none; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-top: 8px; }
+.xflow::before { content: ""; position: absolute; left: 28px; right: calc(33.33% - 40px); top: 36px; height: 2px; background: linear-gradient(90deg, #f87171, var(--violet), var(--green)); opacity: 0.6; }
+.xflow::after { content: ""; position: absolute; top: 32px; left: 28px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.6); animation: xflowDot 4.5s ease-in-out infinite; }
+@keyframes xflowDot { 0% { left: 28px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(66.67% + 4px); opacity: 0; } }
+.xflow li { position: relative; padding: 0 4px; }
+.xflow__node { position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.5rem; color: var(--c); background: #120f2c; border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent); box-shadow: 0 0 30px -6px var(--c); margin-bottom: 18px; transition: transform 0.4s var(--ease); }
+.xflow li:hover .xflow__node { transform: translateY(-4px) rotate(-6deg); }
+.xflow p { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c); margin-bottom: 6px; }
+.xflow h4 { font-family: var(--f-display); font-size: 1.2rem; margin-bottom: 8px; letter-spacing: -0.01em; }
+.xflow li > span:not(.xflow__node) { display: block; font-size: 0.92rem; line-height: 1.6; color: var(--muted); padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--c) 40%, transparent); }
+
+@media (max-width: 980px) {
+  .xm { grid-template-columns: 1fr; }
+  .xm__scope { padding-right: 0; border-right: 0; padding-bottom: 24px; border-bottom: 1px dashed var(--line-2); }
+}
+@media (max-width: 760px) {
+  .xflow { grid-template-columns: 1fr; gap: 26px; }
+  .xflow::before { left: 28px; right: auto; top: 30px; bottom: 30px; width: 2px; height: auto; background: linear-gradient(#f87171, var(--violet), var(--green)); }
+  .xflow::after { display: none; }
+  .xflow li { padding-left: 76px; }
+  .xflow__node { position: absolute; left: 0; top: 0; }
+}
+@media (max-width: 560px) {
+  .xm__rings { grid-template-columns: 1fr; }
+  .xring { grid-template-columns: 90px 1fr; justify-items: start; text-align: left; column-gap: 14px; }
+  .xring__dial { width: 90px; grid-row: span 2; margin: 0; }
+  .xm__duo { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .xflow::after { display: none; } }

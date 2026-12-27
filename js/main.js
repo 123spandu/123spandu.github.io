@@ -827,6 +827,15 @@
     show(0);
   })();
 
+  /* ---------- Experience metrics: fill bars and ring gauges when in view ---------- */
+  (() => {
+    const xm = $("#xMetrics");
+    if (!xm) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) { xm.classList.add("is-on"); return; }
+    const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { xm.classList.add("is-on"); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(xm);
+  })();
+
   /* ---------- Experience: interactive lineage explorer ---------- */
   (() => {
     const canvas = $("#lxCanvas"), svg = $("#lxEdges"), meta = $("#lxMeta"), graph = $("#lxGraph");
