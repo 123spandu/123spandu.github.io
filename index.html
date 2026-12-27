@@ -12,15 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612270854" />
-  <link rel="stylesheet" href="css/hero.css?v=202612270854" />
-  <link rel="stylesheet" href="css/why.css?v=202612270854" />
-  <link rel="stylesheet" href="css/certs.css?v=202612270854" />
-  <link rel="stylesheet" href="css/world.css?v=202612270854" />
-  <link rel="stylesheet" href="css/research.css?v=202612270854" />
-  <link rel="stylesheet" href="css/experience.css?v=202612270854" />
-  <link rel="stylesheet" href="css/about.css?v=202612270854" />
-  <link rel="stylesheet" href="css/skills.css?v=202612270854" />
+  <link rel="stylesheet" href="css/style.css?v=202612270900" />
+  <link rel="stylesheet" href="css/hero.css?v=202612270900" />
+  <link rel="stylesheet" href="css/why.css?v=202612270900" />
+  <link rel="stylesheet" href="css/certs.css?v=202612270900" />
+  <link rel="stylesheet" href="css/world.css?v=202612270900" />
+  <link rel="stylesheet" href="css/research.css?v=202612270900" />
+  <link rel="stylesheet" href="css/experience.css?v=202612270900" />
+  <link rel="stylesheet" href="css/about.css?v=202612270900" />
+  <link rel="stylesheet" href="css/skills.css?v=202612270900" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
@@ -52,13 +52,14 @@
       <span class="nav__name">Spandana N</span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="#education">Education</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a href="#achievements">Achievements</a>
       <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#research">Research</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="btn btn--small magnetic" data-certs="resume" data-cursor="View">Résumé <span aria-hidden="true">↗</span></button>
@@ -119,7 +120,7 @@
       </div>
 
       <div class="hero__stats container" data-hero>
-        <a href="#education" class="hero__scroll-cue" aria-label="Scroll to explore"><span class="mouse"><i></i></span><span class="mono">scroll to explore</span></a>
+        <a href="#about" class="hero__scroll-cue" aria-label="Scroll to explore"><span class="mouse"><i></i></span><span class="mono">scroll to explore</span></a>
       </div>
     </section>
 
@@ -130,156 +131,73 @@
 
 
     <!-- ============ ABOUT / BENTO ============ -->
-    <!-- ============ EDUCATION / ROADMAP ============ -->
-    <section class="section" id="education">
+    <section class="section" id="about">
       <div class="container">
-        <div class="eyebrow" data-reveal><span>01</span> Education</div>
-        <h2 class="section__title split-words">The road so far, <span class="grad">year by year.</span></h2>
+        <div class="eyebrow" data-reveal><span>01</span> About</div>
+        <h2 class="section__title split-words">How I think <span class="grad">as an engineer.</span></h2>
 
-        <div class="roadmap" id="roadmap">
-          <svg class="road" id="roadSvg" aria-hidden="true">
-            <defs>
-              <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#facc15"/><stop offset="30%" stop-color="#fb923c"/>
-                <stop offset="60%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
-              </linearGradient>
-            </defs>
-            <path class="road__base" /><path class="road__lane" /><path class="road__progress" />
-          </svg>
-          <div class="traveler" id="traveler" aria-hidden="true"><span>🎓</span></div>
-
-          <!-- 2020 : SSLC -->
-          <div class="stop stop--left" style="--c:var(--yellow)" data-stop>
-            <div class="stop__year"><span>2020</span><small>Class 10</small></div>
-            <article class="card stop__card spot" data-reveal>
-              <div class="stop__head">
-                <div class="edu__logo edu__logo--square"><img src="assets/logos/stjoseph.png" alt="St Joseph English High School" loading="lazy" /></div>
-                <span class="chip">SSLC · Class 10</span>
+        <div class="eid">
+          <div class="eid__flow">
+            <article class="eid__part" data-reveal style="--c:var(--violet)">
+              <span class="eid__key mono">A</span>
+              <div>
+                <p class="eid__label mono">Professional identity</p>
+                <p class="eid__lead">I'm a Software Engineer focused on building <b>scalable applications</b>, <b>intelligent systems</b> and <b>reliable backend architectures</b>.</p>
               </div>
-              <h3>Secondary School Leaving Certificate</h3>
-              <p class="edu__school">St Joseph English High School</p>
-              <p class="stop__place">📍 T B Dam, Hosapete · Karnataka Secondary Education Examination Board</p>
-              <div class="stop__foot">
-                <div class="ring ring--yellow" data-ring="89.76" data-max="100">
-                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
-                  <div class="ring__val"><strong>89.76%</strong><span>561/625</span></div>
+            </article>
+
+            <article class="eid__part" data-reveal style="--c:var(--cyan)">
+              <span class="eid__key mono">B</span>
+              <div>
+                <p class="eid__label mono">Engineering experience</p>
+                <div class="eid__exp">
+                  <div>
+                    <h3><i class="eid__dot"></i>Enterprise engineering</h3>
+                    <p>As a Full Stack Engineer Intern at <b>Eli Lilly</b>, I contribute to enterprise data engineering work involving cloud infrastructure, automated dependency analysis, data lineage and AI-assisted engineering workflows.</p>
+                  </div>
+                  <div>
+                    <h3><i class="eid__dot"></i>Applications &amp; AI systems</h3>
+                    <p>Beyond that, I build full-stack and GenAI applications with Python, Java, React, Spring Boot, FastAPI, AWS and modern AI tooling.</p>
+                  </div>
                 </div>
-                <ul class="stop__facts">
-                  <li><b>Grade A</b> overall</li>
-                  <li><b>A+</b> in English, Kannada &amp; Hindi</li>
-                  <li>English medium · June/July 2020</li>
+              </div>
+            </article>
+
+            <article class="eid__part" data-reveal style="--c:var(--pink)">
+              <span class="eid__key mono">C</span>
+              <div>
+                <p class="eid__label mono">Engineering philosophy</p>
+                <p class="eid__text">I enjoy solving complex engineering problems, designing maintainable systems and turning ideas into practical software.</p>
+                <ul class="eid__principles">
+                  <li><span>01</span>Solve the real problem</li>
+                  <li><span>02</span>Design for maintainability</li>
+                  <li><span>03</span>Ship practical software</li>
                 </ul>
               </div>
-              <div class="wins">
-                <p class="wins__title">🏆 Achievements &amp; leadership</p>
-                <div class="wins__stats"><div><strong>1 yr</strong><span>Class Monitor</span></div><div><strong>#1</strong><span>Best Throwball Player</span></div><div><strong>Lead</strong><span>Event Organiser</span></div></div>
-                <ul class="wins__list"><li><span class="wins__ic">👑</span><p><b>Class Monitor for the full academic year</b>. Trusted by teachers and classmates to lead and represent the class.</p></li><li><span class="wins__ic">🏐</span><p>Recognised as the <b>best player in throwball</b> and an active participant across school sports.</p></li><li><span class="wins__ic">🎪</span><p><b>Took the initiative to organise school events</b>, coordinating classmates from planning to execution.</p></li></ul>
-              </div>
-              <button class="cert-btn magnetic" data-certs="sslc" data-cursor="View"><span>View marks card</span><i>1</i></button>
             </article>
           </div>
 
-          <!-- 2022 : PUC -->
-          <div class="stop stop--right" style="--c:var(--orange)" data-stop>
-            <div class="stop__year"><span>2022</span><small>Class 12</small></div>
-            <article class="card stop__card spot" data-reveal>
-              <div class="stop__head">
-                <div class="edu__logo edu__logo--square"><img src="assets/logos/vignan.png" alt="Vignan Independent PU College" loading="lazy" /></div>
-                <span class="chip">II PUC · Science (PCMB)</span>
-              </div>
-              <h3>Pre-University Course: Science</h3>
-              <p class="edu__school">Vignan Independent PU College</p>
-              <p class="stop__place">📍 Hosapete · Department of Pre-University Education, Karnataka</p>
-              <div class="stop__foot">
-                <div class="ring ring--orange" data-ring="78" data-max="100">
-                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
-                  <div class="ring__val"><strong>78%</strong><span>468/600</span></div>
-                </div>
-                <ul class="stop__facts">
-                  <li><b>First Class</b></li>
-                  <li>Physics, Chemistry, Mathematics, Biology</li>
-                  <li><b>90</b> in Kannada · <b>89</b> in Biology</li>
-                </ul>
-              </div>
-              <div class="wins">
-                <p class="wins__title">🏆 Achievements &amp; leadership</p>
-                <div class="wins__stats"><div><strong>Miss Vignan</strong><span>College award</span></div><div><strong>All-Rounder</strong><span>Academics, sports &amp; activities</span></div><div><strong>First Class</strong><span>II PUC Science</span></div></div>
-                <ul class="wins__list"><li><span class="wins__ic">🏅</span><p>Honoured with the <b>“Miss Vignan” award</b> as the <b>best all-rounder of the college</b>, recognising academics, extracurriculars and leadership together.</p></li></ul>
-              </div>
-              <button class="cert-btn magnetic" data-certs="puc" data-cursor="View"><span>View certificate</span><i>1</i></button>
-            </article>
-          </div>
-
-          <!-- 2022-2025 : BCA -->
-          <div class="stop stop--left" style="--c:var(--cyan)" data-stop>
-            <div class="stop__year"><span>2022</span><small>to 2025</small></div>
-            <article class="card stop__card spot" data-reveal>
-              <div class="stop__head">
-                <div class="edu__logo edu__logo--wide"><img src="assets/logos/kle.png" alt="KLE Technological University logo" loading="lazy" /></div>
-                <span class="chip">BCA · 2022 — 2025</span>
-              </div>
-              <h3>Bachelor of Computer Applications</h3>
-              <p class="edu__school">KLE Technological University</p>
-              <p class="stop__place">📍 Hubballi</p>
-              <p class="stop__desc"><strong>Foundation of computer science.</strong> Programming, systems, data and software engineering, built up over six semesters and an industry project.</p>
-              <div class="stop__tech"><span>C</span><span>C++</span><span>Java</span><span>Python</span><span>C# / .NET</span><span>Data Structures</span><span>Algorithms</span><span>OOP</span><span>Operating Systems</span><span>DBMS</span><span>Computer Networks</span><span>Software Engineering</span><span>Web Technology</span><span>Full-Stack Web Dev</span><span>Machine Learning</span><span>Big Data Analytics</span><span>Cloud Computing</span><span>DevOps</span><span>Software Testing</span><span>Cyber Security</span><span>Mobile App Dev</span></div>
-              <div class="stop__foot">
-                <div class="ring ring--cyan" data-ring="9.18" data-max="10">
-                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
-                  <div class="ring__val"><strong>9.18</strong><span>CGPA</span></div>
-                </div>
-                <ul class="stop__facts">
-                  <li><b>10.00</b> SGPA in final semester</li>
-                  <li>Industry Training &amp; Industry Project: <b>S grade</b></li>
-                  <li>132 credits · degree awarded June 2025</li>
-                </ul>
-              </div>
-              <div class="wins">
-                <p class="wins__title">🏆 Achievements &amp; leadership</p>
-                <div class="wins__stats"><div><strong>5</strong><span>Paper presentation contests</span></div><div><strong>2</strong><span>Research papers · IEEE & Springer</span></div><div><strong>Best</strong><span>Major Project award</span></div><div><strong>2nd</strong><span>Place in college sports</span></div></div>
-                <ul class="wins__list"><li><span class="wins__ic">📑</span><p><b>Competed in 5 paper presentation competitions</b> and won multiple awards, including <b>1st and 2nd places</b>.</p></li><li><span class="wins__ic">🎓</span><p><b>Published research in machine learning and cybersecurity</b> with <b>IEEE</b> (ICEI 2024) and <b>Springer</b> (Lecture Notes in Networks and Systems, CIS 2024).</p></li><li><span class="wins__ic">🏆</span><p>Received the <b>Best Major Project</b> appreciation in the final semester of the degree.</p></li><li><span class="wins__ic">🥈</span><p><b>Secured 2nd place</b> in team sports, competing in tug of war, dodgeball and badminton.</p></li><li><span class="wins__ic">💃</span><p>Active in dance and <b>organising college events</b>, balancing a 9.18 CGPA with campus life.</p></li></ul>
-              </div>
-              <button class="cert-btn magnetic" data-certs="bca" data-cursor="View"><span>View degree &amp; grade cards</span><i>7</i></button>
-            </article>
-          </div>
-
-          <!-- 2025-2027 : MCA -->
-          <div class="stop stop--right" style="--c:var(--violet)" data-stop>
-            <div class="stop__year"><span>2025</span><small>to 2027</small></div>
-            <article class="card stop__card spot" data-reveal>
-              <div class="stop__head">
-                <div class="edu__logo edu__logo--square"><img src="assets/logos/rvce.png" alt="RV College of Engineering logo" loading="lazy" /></div>
-                <span class="chip">MCA · 2025 — 2027 · Pursuing</span>
-              </div>
-              <h3>Master of Computer Applications</h3>
-              <p class="edu__school">RV College of Engineering</p>
-              <p class="stop__place">📍 Bengaluru</p>
-              <p class="stop__desc"><strong>Specialisation in Full Stack, AI &amp; Cloud.</strong> Building production-grade web and mobile apps, designing algorithms, and deploying intelligent systems on the cloud.</p>
-              <div class="stop__tech"><span>Web Application Dev</span><span>Java OOP</span><span>Mobile App Dev</span><span>Generative AI</span><span>Cloud Computing</span><span>Analysis & Design of Algorithms</span><span>Agile Development</span><span>Design Thinking</span><span>Discrete Maths & Probability</span><span>Research Methodology</span></div>
-              <div class="stop__foot">
-                <div class="ring " data-ring="8.88" data-max="10">
-                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
-                  <div class="ring__val"><strong>8.88</strong><span>CGPA</span></div>
-                </div>
-                <ul class="stop__facts">
-                  <li><b>O grade</b> in Object-Oriented Programming (Java)</li>
-                  <li><b>A+</b> in Gen-AI, Cloud, Mobile, Algorithms &amp; Agile</li>
-                  <li>42 credits so far · alongside internship at Eli Lilly</li>
-                </ul>
-              </div>
-              <div class="wins">
-                <p class="wins__title">🏆 Achievements &amp; leadership</p>
-                <div class="wins__stats"><div><strong>Top 2%</strong><span>2nd Runner-Up · 150 teams</span></div><div><strong>Top 5%</strong><span>Top 10 · 190 teams</span></div><div><strong>Eli Lilly</strong><span>Engineering internship</span></div></div>
-                <ul class="wins__list"><li><span class="wins__ic">🥉</span><p><b>2nd Runner-Up at the RVITM Hackathon</b>, placing <b>3rd out of 150 teams</b>.</p></li><li><span class="wins__ic">🧬</span><p>Selected in the <b>Top 10 out of 190 teams</b> at the <b>SOC Gene Industry Hackathon</b>.</p></li><li><span class="wins__ic">💼</span><p>Earned a <b>Full Stack Engineer internship at Eli Lilly and Company</b>, a global product-based company, while pursuing the MCA.</p></li></ul>
-              </div>
-              <button class="cert-btn magnetic" data-certs="mca" data-cursor="View"><span>View semester results</span><i>2</i></button>
-            </article>
-          </div>
-
-          <div class="road-end" data-stop>
-            <div class="road-end__pin">🚩</div>
-            <p><span class="mono">2027 →</span> Next stop: building intelligent systems, full time.</p>
-          </div>
+          <aside class="snap" data-reveal aria-label="Engineering snapshot">
+            <div class="snap__head">
+              <span class="snap__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">engineering-snapshot</span>
+              <span class="snap__status mono"><span class="pulse-dot"></span>active</span>
+            </div>
+            <dl class="snap__rows">
+              <div><dt>Current role</dt><dd><b>Eli Lilly</b> · Full Stack Engineer Intern</dd></div>
+              <div><dt>Education</dt><dd><b>MCA</b>, RV College of Engineering</dd></div>
+              <div><dt>Primary languages</dt><dd><em>Python</em><em>Java</em><em>JavaScript</em></dd></div>
+              <div><dt>Backend</dt><dd><em>Spring Boot</em><em>FastAPI</em><em>Node.js</em></dd></div>
+              <div><dt>Cloud</dt><dd><em>AWS</em></dd></div>
+              <div><dt>AI</dt><dd><em>LLMs</em><em>RAG</em><em>Multi-agent systems</em></dd></div>
+            </dl>
+            <div class="snap__focus">
+              <p class="mono">Engineering focus</p>
+              <ul>
+                <li>Backend Development</li><li>Full-Stack Engineering</li><li>Cloud Systems</li><li>Applied AI</li><li>System Design</li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -480,13 +398,200 @@
       </div>
     </section>
 
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>04</span> Certifications</div>
+        <h2 class="section__title split-words">Certifications, <span class="grad">by what they are.</span></h2>
+        <div class="vault" data-reveal>
+          <div class="vault__head">
+            <div class="vault__filters" id="credFilters" role="toolbar" aria-label="Filter credentials"></div>
+          </div>
+          <div class="vault__body">
+            <div class="vault__list" id="credList"></div>
+            <aside class="vview" id="credView" aria-live="polite">
+              <div class="vview__frame" id="credFrame">
+                <span class="vview__count mono" id="credCount">01 / 17</span>
+                <div class="vview__mat"><img id="credImg" alt="" /><div class="vview__ph" id="credPh"></div></div>
+                <span class="vview__sheen" aria-hidden="true"></span>
+                <span class="vview__seal" aria-hidden="true">✓</span>
+              </div>
+              <div class="vview__info">
+                <div class="vview__meta"><span class="vview__issuer" id="credIssuer"></span><span class="mono" id="credDate"></span></div>
+                <h3 id="credTitle"></h3>
+                <p class="vview__label mono">What I learned</p>
+                <ul class="vview__points" id="credPoints"></ul>
+                <div class="vview__actions">
+                  <button class="cert-btn magnetic" id="credOpen" data-cursor="View"><span>View full certificate</span></button>
+                  <a class="vview__verify mono" id="credVerify" target="_blank" rel="noopener">Verify online ↗</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION / ROADMAP ============ -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>05</span> Education</div>
+        <h2 class="section__title split-words">The road so far, <span class="grad">year by year.</span></h2>
+
+        <div class="roadmap" id="roadmap">
+          <svg class="road" id="roadSvg" aria-hidden="true">
+            <defs>
+              <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#facc15"/><stop offset="30%" stop-color="#fb923c"/>
+                <stop offset="60%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+            </defs>
+            <path class="road__base" /><path class="road__lane" /><path class="road__progress" />
+          </svg>
+          <div class="traveler" id="traveler" aria-hidden="true"><span>🎓</span></div>
+
+          <!-- 2020 : SSLC -->
+          <div class="stop stop--left" style="--c:var(--yellow)" data-stop>
+            <div class="stop__year"><span>2020</span><small>Class 10</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/stjoseph.png" alt="St Joseph English High School" loading="lazy" /></div>
+                <span class="chip">SSLC · Class 10</span>
+              </div>
+              <h3>Secondary School Leaving Certificate</h3>
+              <p class="edu__school">St Joseph English High School</p>
+              <p class="stop__place">📍 T B Dam, Hosapete · Karnataka Secondary Education Examination Board</p>
+              <div class="stop__foot">
+                <div class="ring ring--yellow" data-ring="89.76" data-max="100">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>89.76%</strong><span>561/625</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>Grade A</b> overall</li>
+                  <li><b>A+</b> in English, Kannada &amp; Hindi</li>
+                  <li>English medium · June/July 2020</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>1 yr</strong><span>Class Monitor</span></div><div><strong>#1</strong><span>Best Throwball Player</span></div><div><strong>Lead</strong><span>Event Organiser</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">👑</span><p><b>Class Monitor for the full academic year</b>. Trusted by teachers and classmates to lead and represent the class.</p></li><li><span class="wins__ic">🏐</span><p>Recognised as the <b>best player in throwball</b> and an active participant across school sports.</p></li><li><span class="wins__ic">🎪</span><p><b>Took the initiative to organise school events</b>, coordinating classmates from planning to execution.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="sslc" data-cursor="View"><span>View marks card</span><i>1</i></button>
+            </article>
+          </div>
+
+          <!-- 2022 : PUC -->
+          <div class="stop stop--right" style="--c:var(--orange)" data-stop>
+            <div class="stop__year"><span>2022</span><small>Class 12</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/vignan.png" alt="Vignan Independent PU College" loading="lazy" /></div>
+                <span class="chip">II PUC · Science (PCMB)</span>
+              </div>
+              <h3>Pre-University Course: Science</h3>
+              <p class="edu__school">Vignan Independent PU College</p>
+              <p class="stop__place">📍 Hosapete · Department of Pre-University Education, Karnataka</p>
+              <div class="stop__foot">
+                <div class="ring ring--orange" data-ring="78" data-max="100">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>78%</strong><span>468/600</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>First Class</b></li>
+                  <li>Physics, Chemistry, Mathematics, Biology</li>
+                  <li><b>90</b> in Kannada · <b>89</b> in Biology</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>Miss Vignan</strong><span>College award</span></div><div><strong>All-Rounder</strong><span>Academics, sports &amp; activities</span></div><div><strong>First Class</strong><span>II PUC Science</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">🏅</span><p>Honoured with the <b>“Miss Vignan” award</b> as the <b>best all-rounder of the college</b>, recognising academics, extracurriculars and leadership together.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="puc" data-cursor="View"><span>View certificate</span><i>1</i></button>
+            </article>
+          </div>
+
+          <!-- 2022-2025 : BCA -->
+          <div class="stop stop--left" style="--c:var(--cyan)" data-stop>
+            <div class="stop__year"><span>2022</span><small>to 2025</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--wide"><img src="assets/logos/kle.png" alt="KLE Technological University logo" loading="lazy" /></div>
+                <span class="chip">BCA · 2022 — 2025</span>
+              </div>
+              <h3>Bachelor of Computer Applications</h3>
+              <p class="edu__school">KLE Technological University</p>
+              <p class="stop__place">📍 Hubballi</p>
+              <p class="stop__desc"><strong>Foundation of computer science.</strong> Programming, systems, data and software engineering, built up over six semesters and an industry project.</p>
+              <div class="stop__tech"><span>C</span><span>C++</span><span>Java</span><span>Python</span><span>C# / .NET</span><span>Data Structures</span><span>Algorithms</span><span>OOP</span><span>Operating Systems</span><span>DBMS</span><span>Computer Networks</span><span>Software Engineering</span><span>Web Technology</span><span>Full-Stack Web Dev</span><span>Machine Learning</span><span>Big Data Analytics</span><span>Cloud Computing</span><span>DevOps</span><span>Software Testing</span><span>Cyber Security</span><span>Mobile App Dev</span></div>
+              <div class="stop__foot">
+                <div class="ring ring--cyan" data-ring="9.18" data-max="10">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>9.18</strong><span>CGPA</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>10.00</b> SGPA in final semester</li>
+                  <li>Industry Training &amp; Industry Project: <b>S grade</b></li>
+                  <li>132 credits · degree awarded June 2025</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>5</strong><span>Paper presentation contests</span></div><div><strong>2</strong><span>Research papers · IEEE & Springer</span></div><div><strong>Best</strong><span>Major Project award</span></div><div><strong>2nd</strong><span>Place in college sports</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">📑</span><p><b>Competed in 5 paper presentation competitions</b> and won multiple awards, including <b>1st and 2nd places</b>.</p></li><li><span class="wins__ic">🎓</span><p><b>Published research in machine learning and cybersecurity</b> with <b>IEEE</b> (ICEI 2024) and <b>Springer</b> (Lecture Notes in Networks and Systems, CIS 2024).</p></li><li><span class="wins__ic">🏆</span><p>Received the <b>Best Major Project</b> appreciation in the final semester of the degree.</p></li><li><span class="wins__ic">🥈</span><p><b>Secured 2nd place</b> in team sports, competing in tug of war, dodgeball and badminton.</p></li><li><span class="wins__ic">💃</span><p>Active in dance and <b>organising college events</b>, balancing a 9.18 CGPA with campus life.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="bca" data-cursor="View"><span>View degree &amp; grade cards</span><i>7</i></button>
+            </article>
+          </div>
+
+          <!-- 2025-2027 : MCA -->
+          <div class="stop stop--right" style="--c:var(--violet)" data-stop>
+            <div class="stop__year"><span>2025</span><small>to 2027</small></div>
+            <article class="card stop__card spot" data-reveal>
+              <div class="stop__head">
+                <div class="edu__logo edu__logo--square"><img src="assets/logos/rvce.png" alt="RV College of Engineering logo" loading="lazy" /></div>
+                <span class="chip">MCA · 2025 — 2027 · Pursuing</span>
+              </div>
+              <h3>Master of Computer Applications</h3>
+              <p class="edu__school">RV College of Engineering</p>
+              <p class="stop__place">📍 Bengaluru</p>
+              <p class="stop__desc"><strong>Specialisation in Full Stack, AI &amp; Cloud.</strong> Building production-grade web and mobile apps, designing algorithms, and deploying intelligent systems on the cloud.</p>
+              <div class="stop__tech"><span>Web Application Dev</span><span>Java OOP</span><span>Mobile App Dev</span><span>Generative AI</span><span>Cloud Computing</span><span>Analysis & Design of Algorithms</span><span>Agile Development</span><span>Design Thinking</span><span>Discrete Maths & Probability</span><span>Research Methodology</span></div>
+              <div class="stop__foot">
+                <div class="ring " data-ring="8.88" data-max="10">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg"/></svg>
+                  <div class="ring__val"><strong>8.88</strong><span>CGPA</span></div>
+                </div>
+                <ul class="stop__facts">
+                  <li><b>O grade</b> in Object-Oriented Programming (Java)</li>
+                  <li><b>A+</b> in Gen-AI, Cloud, Mobile, Algorithms &amp; Agile</li>
+                  <li>42 credits so far · alongside internship at Eli Lilly</li>
+                </ul>
+              </div>
+              <div class="wins">
+                <p class="wins__title">🏆 Achievements &amp; leadership</p>
+                <div class="wins__stats"><div><strong>Top 2%</strong><span>2nd Runner-Up · 150 teams</span></div><div><strong>Top 5%</strong><span>Top 10 · 190 teams</span></div><div><strong>Eli Lilly</strong><span>Engineering internship</span></div></div>
+                <ul class="wins__list"><li><span class="wins__ic">🥉</span><p><b>2nd Runner-Up at the RVITM Hackathon</b>, placing <b>3rd out of 150 teams</b>.</p></li><li><span class="wins__ic">🧬</span><p>Selected in the <b>Top 10 out of 190 teams</b> at the <b>SOC Gene Industry Hackathon</b>.</p></li><li><span class="wins__ic">💼</span><p>Earned a <b>Full Stack Engineer internship at Eli Lilly and Company</b>, a global product-based company, while pursuing the MCA.</p></li></ul>
+              </div>
+              <button class="cert-btn magnetic" data-certs="mca" data-cursor="View"><span>View semester results</span><i>2</i></button>
+            </article>
+          </div>
+
+          <div class="road-end" data-stop>
+            <div class="road-end__pin">🚩</div>
+            <p><span class="mono">2027 →</span> Next stop: building intelligent systems, full time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROJECTS (centre-focus carousel, no scroll pin) ============ -->
     <section class="projects" id="projects">
       <div class="projects__pin">
         <div class="container">
           <div class="projects__head">
           <div>
-            <div class="eyebrow" data-reveal><span>04</span> Projects</div>
+            <div class="eyebrow" data-reveal><span>06</span> Projects</div>
             <h2 class="section__title" data-reveal>Things I've <span class="grad">built.</span></h2>
           </div>
           <p class="muted projects__lede" data-reveal>17 projects, from multi-agent GenAI platforms to research prototypes. Each card shows the problem, what I built and the measured result.</p>
@@ -789,9 +894,53 @@
     </section>
 
     <!-- ============ RESEARCH ============ -->
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="eyebrow" data-reveal><span>07</span> Achievements</div>
+        <h2 class="section__title split-words">Results, <span class="grad">with context.</span></h2>
+
+        <p class="ach__cat mono" data-reveal><span style="--c:var(--yellow)">01</span>Hackathons</p>
+        <div class="hk" data-reveal>
+          <article class="hk__card" style="--c:var(--yellow)">
+            <div class="hk__rank"><strong>3<sup>rd</sup></strong><span>of 150 teams</span><em class="mono">2nd runner-up · top 2%</em></div>
+            <div class="hk__main">
+              <p class="hk__event mono">RVITM Hackathon</p>
+              <h3>2nd Runner-Up</h3>
+              <dl class="hk__facts">
+                <div><dt>Competition size</dt><dd>150 teams</dd></div>
+                <div><dt>Final ranking</dt><dd>3rd overall</dd></div>
+                <!-- TODO(owner): add Problem statement, Team size, My role, Technology used -->
+              </dl>
+              <div class="hk__field" aria-label="Final standing: 3rd of 150 teams"><i class="top"></i><i class="top"></i><i class="me"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="hk__legend mono"><span class="me"></span>my team <span class="top"></span>top 10 <span></span>other teams</p>
+            </div>
+          </article>
+
+          <article class="hk__card" style="--c:var(--cyan)">
+            <div class="hk__rank"><strong>Top 10</strong><span>of 190 teams</span><em class="mono">top 5%</em></div>
+            <div class="hk__main">
+              <p class="hk__event mono">SOC Gene Industry Hackathon</p>
+              <h3>Identity Guardian AI</h3>
+              <dl class="hk__facts">
+                <div class="hk__wide"><dt>Problem statement</dt><dd>One employee holds accounts across AD, AWS IAM and Okta. Nested groups hide admin rights and dormant accounts go unnoticed, creating audit and breach risk.</dd></div>
+                <div class="hk__wide"><dt>Technology used</dt><dd><em>Python</em><em>NetworkX</em><em>scikit-learn</em><em>React</em></dd></div>
+                <div><dt>Competition size</dt><dd>190 teams</dd></div>
+                <div><dt>Final ranking</dt><dd>Top 10</dd></div>
+                <!-- TODO(owner): add Team size and My role -->
+              </dl>
+              <div class="hk__field" aria-label="Final standing: top 10 of 190 teams"><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="hk__legend mono"><span class="top"></span>top 10, including my team <span></span>other teams</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
     <section class="section" id="research">
       <div class="container">
-        <div class="eyebrow" data-reveal><span>05</span> Research</div>
+        <div class="eyebrow" data-reveal><span>08</span> Research</div>
         <h2 class="section__title split-words">Research &amp; <span class="grad">technical publications.</span></h2>
         <p class="rgroup mono" data-reveal><span>Published</span> 3 peer-reviewed papers</p>
         <div class="lab" data-reveal>
@@ -849,89 +998,11 @@
       </div>
     </section>
 
-    <!-- ============ CERTIFICATIONS ============ -->
-    <!-- ============ ACHIEVEMENTS ============ -->
-    <section class="section" id="achievements">
-      <div class="container">
-        <div class="eyebrow" data-reveal><span>06</span> Achievements</div>
-        <h2 class="section__title split-words">Results, <span class="grad">with context.</span></h2>
-
-        <p class="ach__cat mono" data-reveal><span style="--c:var(--yellow)">01</span>Hackathons</p>
-        <div class="hk" data-reveal>
-          <article class="hk__card" style="--c:var(--yellow)">
-            <div class="hk__rank"><strong>3<sup>rd</sup></strong><span>of 150 teams</span><em class="mono">2nd runner-up · top 2%</em></div>
-            <div class="hk__main">
-              <p class="hk__event mono">RVITM Hackathon</p>
-              <h3>2nd Runner-Up</h3>
-              <dl class="hk__facts">
-                <div><dt>Competition size</dt><dd>150 teams</dd></div>
-                <div><dt>Final ranking</dt><dd>3rd overall</dd></div>
-                <!-- TODO(owner): add Problem statement, Team size, My role, Technology used -->
-              </dl>
-              <div class="hk__field" aria-label="Final standing: 3rd of 150 teams"><i class="top"></i><i class="top"></i><i class="me"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="hk__legend mono"><span class="me"></span>my team <span class="top"></span>top 10 <span></span>other teams</p>
-            </div>
-          </article>
-
-          <article class="hk__card" style="--c:var(--cyan)">
-            <div class="hk__rank"><strong>Top 10</strong><span>of 190 teams</span><em class="mono">top 5%</em></div>
-            <div class="hk__main">
-              <p class="hk__event mono">SOC Gene Industry Hackathon</p>
-              <h3>Identity Guardian AI</h3>
-              <dl class="hk__facts">
-                <div class="hk__wide"><dt>Problem statement</dt><dd>One employee holds accounts across AD, AWS IAM and Okta. Nested groups hide admin rights and dormant accounts go unnoticed, creating audit and breach risk.</dd></div>
-                <div class="hk__wide"><dt>Technology used</dt><dd><em>Python</em><em>NetworkX</em><em>scikit-learn</em><em>React</em></dd></div>
-                <div><dt>Competition size</dt><dd>190 teams</dd></div>
-                <div><dt>Final ranking</dt><dd>Top 10</dd></div>
-                <!-- TODO(owner): add Team size and My role -->
-              </dl>
-              <div class="hk__field" aria-label="Final standing: top 10 of 190 teams"><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i class="top"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="hk__legend mono"><span class="top"></span>top 10, including my team <span></span>other teams</p>
-            </div>
-          </article>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section" id="certifications">
-      <div class="container">
-        <div class="eyebrow" data-reveal><span>07</span> Certifications</div>
-        <h2 class="section__title split-words">Certifications, <span class="grad">by what they are.</span></h2>
-        <div class="vault" data-reveal>
-          <div class="vault__head">
-            <div class="vault__filters" id="credFilters" role="toolbar" aria-label="Filter credentials"></div>
-          </div>
-          <div class="vault__body">
-            <div class="vault__list" id="credList"></div>
-            <aside class="vview" id="credView" aria-live="polite">
-              <div class="vview__frame" id="credFrame">
-                <span class="vview__count mono" id="credCount">01 / 17</span>
-                <div class="vview__mat"><img id="credImg" alt="" /><div class="vview__ph" id="credPh"></div></div>
-                <span class="vview__sheen" aria-hidden="true"></span>
-                <span class="vview__seal" aria-hidden="true">✓</span>
-              </div>
-              <div class="vview__info">
-                <div class="vview__meta"><span class="vview__issuer" id="credIssuer"></span><span class="mono" id="credDate"></span></div>
-                <h3 id="credTitle"></h3>
-                <p class="vview__label mono">What I learned</p>
-                <ul class="vview__points" id="credPoints"></ul>
-                <div class="vview__actions">
-                  <button class="cert-btn magnetic" id="credOpen" data-cursor="View"><span>View full certificate</span></button>
-                  <a class="vview__verify mono" id="credVerify" target="_blank" rel="noopener">Verify online ↗</a>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
       <div class="container">
-        <div class="eyebrow" data-reveal><span>08</span> Contact</div>
+        <div class="eyebrow" data-reveal><span>09</span> Contact</div>
         <div class="cx">
           <div class="cx__main">
             <p class="cx__kicker mono" data-reveal>Software Engineer &amp; Full-Stack AI Engineer</p>
@@ -994,7 +1065,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=202612270854"></script>
-  <script type="module" src="js/hero3d.js?v=202612270854"></script>
+  <script src="js/main.js?v=202612270900"></script>
+  <script type="module" src="js/hero3d.js?v=202612270900"></script>
 </body>
 </html>
