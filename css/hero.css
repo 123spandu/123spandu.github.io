@@ -121,3 +121,10 @@
   .hero__portrait { width: 150px; }
   .hero__stack li { font-size: 0.8rem; }
 }
+
+/* hero stack chips: MERN group + light chip for dark logos */
+.hero__stack img.hs-light { background: #fff; border-radius: 4px; padding: 1px; }
+.hs-icons { display: inline-flex; }
+.hs-icons img { width: 18px; height: 18px; margin-right: -4px; padding: 1px; border-radius: 50%; background: #1a1636; box-shadow: 0 0 0 1.5px #1a1636; }
+.hs-icons img.hs-light { background: #fff; }
+.hero__mern { gap: 12px !important; }
