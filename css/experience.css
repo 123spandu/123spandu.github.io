@@ -299,3 +299,12 @@
 
 /* dark-blue Neo4j logo needs a light chip on the dark theme */
 .xarch__ic img[src*="neo4j"], .xcase__tech img[src*="neo4j"] { background: #fff; border-radius: 6px; padding: 2px; }
+
+/* experience bullets with headings, 14 tech chips, validation metrics row */
+.xcase__list li strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+.xcase__tech ul { gap: 7px; }
+.xcase__tech li { padding: 8px 11px; font-size: 0.84rem; }
+.xcase__glyph { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: #0f0d24; background: linear-gradient(135deg, var(--violet), var(--pink)); }
+.xcase__tech img[src*="aws.svg"], .xcase__tech img[src*="argocd"] { background: #fff; border-radius: 5px; padding: 2px; }
+.xmet__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+@media (max-width: 760px) { .xmet__grid--3 { grid-template-columns: 1fr; } }
